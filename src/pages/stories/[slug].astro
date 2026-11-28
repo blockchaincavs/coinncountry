@@ -19,7 +19,6 @@ const minutes = readMinutes(story);
 const youtubeUrl = youtubeWatchUrl(story.links?.youtubeVideoId);
 const xUrl = story.links?.xPostUrl || undefined;
 const readNext = pickReadNext(stories, story, 2);
-const isDev = import.meta.env.DEV;
 // Ads between chapters: after chapter 1 and after chapter 3 (if the story is that long).
 const adAfter = adBreaks(story.chapters.length);
 ---
@@ -84,18 +83,6 @@ const adAfter = adBreaks(story.chapters.length);
         ))}
 
         {story.note && <p class="story-note">{story.note}</p>}
-
-        {story.yourTake ? (
-          <div class="your-take">
-            <span class="label label--red">Our take</span>
-            <p style="margin:6px 0 0">{story.yourTake}</p>
-          </div>
-        ) : isDev && (
-          <div class="your-take your-take--empty">
-            <span class="label label--red">Your take (only you see this, while running locally)</span>
-            <p style="margin:6px 0 0">Add a line or two in your own words to "yourTake" in this story's JSON file. Visitors only see this box once it has text.</p>
-          </div>
-        )}
       </div>
     </div>
 

@@ -894,18 +894,6 @@ button:focus-visible {
   }
 }
 
-.your-take {
-  background: var(--paper-light);
-  border: 1px solid var(--ink);
-  padding: 20px 24px;
-  font-size: 18px;
-  line-height: 1.55;
-}
-.your-take--empty {
-  border-style: dashed;
-  color: var(--ink-soft);
-}
-
 .story-note {
   font-size: 16px;
   font-style: italic;

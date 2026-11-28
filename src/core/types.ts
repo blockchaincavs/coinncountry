@@ -1,4 +1,4 @@
-// Shapes of the site's data. A story is one JSON file today and one Appwrite document later.
+// Shapes of the site's data. A story is one JSON document (a Netlify Blob live, a local file on your computer).
 
 export interface SiteSettings {
   name: string;
@@ -82,6 +82,5 @@ export interface Story {
   keyFacts?: string[];
   timeline?: TimelineEntry[];
   chapters: Chapter[];
-  yourTake?: string;
   sources: Source[];
 }
