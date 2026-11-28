@@ -150,8 +150,61 @@ button:focus-visible {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.nav a[aria-current='page'] {
+.nav a[aria-current='page'],
+.nav summary.is-current {
   color: var(--red);
+}
+
+/* Topics dropdown (a <details> element, so it works without script). */
+.nav__topics {
+  position: relative;
+}
+.nav__topics summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav__topics summary::-webkit-details-marker {
+  display: none;
+}
+.nav__topics summary::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform 0.15s ease;
+}
+.nav__topics[open] summary::after {
+  transform: rotate(180deg);
+}
+.nav__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: 200px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  text-align: left;
+}
+.nav__panel a {
+  display: block;
+  padding: 10px 18px;
+}
+.nav__panel a:hover,
+.nav__panel a:focus-visible {
+  background: var(--paper-dark);
 }
 
 .site-header {
