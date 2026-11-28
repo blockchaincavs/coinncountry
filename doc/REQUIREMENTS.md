@@ -19,7 +19,7 @@ Source of truth for the plan: the project's `website/website-plan.md` (Nov 27, 2
 ## Backend / data
 
 - GitHub holds code only. Stories and images are content.
-- Now: story metadata in local JSON files, one per story. Adding a story = adding one file.
+- Each story is one JSON document plus its images. Locally they sit in `content/stories/` and `public/media/` (a working copy, not in Git).
 - Netlify hosting with deploys from the GitHub `main` branch. Stories and images live in Netlify Blobs
   (not in the repo), read live on each page load; pages are never cached, so a reload shows the latest.
   Stories are added with an upload script (no admin page).

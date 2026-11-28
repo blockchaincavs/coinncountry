@@ -1,6 +1,6 @@
 // Where stories and site settings come from. Pages only use this interface.
-// Today: JSON files (json-files.ts). Later: Appwrite DocumentsDB, as a second implementation
-// of the same interface. Swapping is a one-line change in site-data.ts.
+// Two implementations: Netlify Blobs on the live site (netlify-blobs.ts) and the local JSON folders
+// on your computer (json-files.ts). site-data.ts picks one.
 import type { SiteSettings, Story } from '../core/types';
 
 export interface ContentSource {
