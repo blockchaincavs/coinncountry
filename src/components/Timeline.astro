@@ -1,5 +1,6 @@
 ---
 // The Ledger timeline on the homepage. Each story marks some of its years with "home": true.
+// The homepage passes in a random slice (two rows); small screens show the first four of it.
 import type { HomeTimelineItem } from '../core/stories';
 
 interface Props {
@@ -30,4 +31,5 @@ const yearColors: Record<string, string> = { '#c99a1e': '#7a5c0c' };
       })}
     </ol>
   </div>
+  <p class="timeline__more"><a href="/stories">See all stories &rarr;</a></p>
 </section>

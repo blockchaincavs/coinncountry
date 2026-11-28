@@ -40,6 +40,26 @@ export function homeTimeline(stories: Story[]): HomeTimelineItem[] {
     .sort((a, b) => a.year - b.year);
 }
 
+/** How many timeline years the homepage shows: two rows of four on a wide screen. */
+export const HOME_TIMELINE_SIZE = 8;
+
+/**
+ * A slice of the timeline for one page load: start at a random entry, take the next `size`
+ * entries (looping back to the oldest after the newest, so every entry gets equal turns),
+ * then put them back in year order. `rng` returns a number in [0, 1), like Math.random.
+ */
+export function timelineWindow<T extends { year: number }>(
+  items: T[],
+  size: number,
+  rng: () => number,
+): T[] {
+  if (items.length <= size) return items;
+  const start = Math.min(Math.floor(rng() * items.length), items.length - 1);
+  return Array.from({ length: size }, (_, i) => items[(start + i) % items.length] as T).sort(
+    (a, b) => a.year - b.year,
+  );
+}
+
 /** Up to `max` Shorts for the homepage, taking one from each story in turn. */
 export function shortsRow(stories: Story[], max = 4): { short: ShortVideo; story: Story }[] {
   const out: { short: ShortVideo; story: Story }[] = [];

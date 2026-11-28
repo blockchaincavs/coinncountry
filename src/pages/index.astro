@@ -7,13 +7,15 @@ import FollowButtons from '../components/FollowButtons.astro';
 import ShortCard from '../components/ShortCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { loadSiteData } from '../site-data';
-import { pickLead, shortsRow } from '../core/stories';
+import { HOME_TIMELINE_SIZE, pickLead, shortsRow, timelineWindow } from '../core/stories';
 import { homeJsonLd } from '../core/seo';
 
 const { site, stories, topics, timeline } = await loadSiteData();
 const lead = pickLead(stories);
 const others = stories.filter((s) => s !== lead);
 const shorts = shortsRow(stories, 4);
+// A fresh random slice of the timeline on every page load (the page is rendered per request).
+const timelineShown = timelineWindow(timeline, HOME_TIMELINE_SIZE, Math.random);
 ---
 <BaseLayout masthead site={site} topics={topics} description={site.description} jsonLd={homeJsonLd(site, Astro.site ?? Astro.url)}>
   {lead && (
@@ -26,7 +28,7 @@ const shorts = shortsRow(stories, 4);
     </div>
   )}
 
-  {timeline.length > 0 && <Timeline items={timeline} />}
+  {timelineShown.length > 0 && <Timeline items={timelineShown} />}
 
   <section class="follow-band" aria-label={`Follow ${site.name}`}>
     <span class="follow-band__title">Catch every story first</span>
