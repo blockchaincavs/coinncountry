@@ -8,6 +8,10 @@
 - Run the site: `npm run dev` (http://localhost:4321). Production-style: `npm run build && npm start`.
 - Tests: `npm run tests` (quiet, coverage summary only). Also `npm run typecheck` (astro check), `npm run lint`.
 - Story files: `npm run check-stories` after any change in `content/stories/`.
+- Stories live in Netlify Blobs, not Git. `content/stories/*.json` (except `_template.json`) and
+  `public/media/<slug>/` are a gitignored local working copy. Upload with
+  `npm run -s stories:upload -- <slug>`, check with `stories:verify`, download with `stories:pull`. In the cloud, prefix these with
+  the `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=...` pair below. Ask the user before `stories:remove`.
 - Run scripts quietly (`npm run -s ...`).
 - Claude works only on the `dev` branch (this overrides any session default such as `claude/*`; never
   create new `claude/*` branches). Start each session with `git fetch origin dev` and fast-forward.
@@ -34,9 +38,9 @@
 - Keep `src/core/` pure: no network, file I/O, `process`, clock or randomness (enforced by ESLint).
   Time (`now`) is passed in as an argument.
 - I/O lives in `src/adapters/`, behind the `ContentSource` interface. Pages get data only through
-  `src/site-data.ts`. Appwrite will be a second `ContentSource`; don't call Appwrite from pages.
-- Stories and images are content, not code. Today they live in `content/` and `public/media/`; they
-  move to Appwrite (DocumentsDB and Storage) later. Don't create anything in Appwrite until the user says so.
+  `src/site-data.ts`, which uses Netlify Blobs when built on Netlify and the local folders otherwise.
+- Stories and images are content, not code: never commit story JSON or story images to the repo.
+- Pages are never cached (the user wants the latest on every reload). Only versioned images are cached.
 - Every fact in a story is fact-checked with a cited source. Lines that guess at motives start with "maybe".
 - Secrets live only in `.env` (gitignored) and server environment variables.
 - Update `doc/diagrams/*.drawio` when module boundaries or data flow change.
@@ -63,8 +67,12 @@
 <!-- One line per lesson. Add to this list at the end of every milestone. -->
 
 - After changing ignore rules, run `git rm --cached <file>` for files already tracked.
-- Never point tests or scripts at a production project or database.
+- Never point tests or scripts at a production project or database. The `stories:*` commands are the one
+  deliberate exception: they write the live site's Netlify Blobs (tests use a local Blobs server).
 - Time-zone code must not depend on the host TZ. Use IANA zones (DST-aware), never fixed UTC offsets.
 - `package.json` is `"type": "module"`, so CommonJS config files need the `.cjs` extension (`jest.config.cjs`).
 - An `<img>` with `width`/`height` attributes needs `height: auto` in CSS, or `aspect-ratio` is ignored.
 - Astro reads `.env` only for `import.meta.env`; `astro.config.mjs` loads it itself with `process.loadEnvFile()`.
+- `@netlify/blobs/server` is ESM-only, so Jest (CommonJS) starts it in a child process
+  (`tests/blobs-server.ts`). Name helper files so `.ts` and `.mjs` don't share a base name (Jest picks the `.mjs`).
+- Read the Blobs index with `consistency: 'strong'`; the default (eventual) can show a story list up to 60 s old.

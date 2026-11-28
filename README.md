@@ -2,7 +2,7 @@
 
 The CoinNCountry story site: a newspaper-style homepage, one page per story, a timeline, YouTube and X links, and SEO built in.
 
-Every story is one JSON file in `content/stories/`. Add a file and the homepage card, timeline entry, topic page, sitemap and the story's own page appear on the next refresh. No code changes needed.
+Every story is one JSON file plus its images. The live site keeps them in Netlify Blobs (Netlify's file storage), not in this repository. Upload a story and the homepage card, timeline entry, topic page, sitemap and the story's own page appear on the next refresh. No code changes and no redeploy needed.
 
 ## Run it on your computer
 
@@ -23,24 +23,45 @@ You only do steps 1 and 2 once.
    npm run dev
    ```
 
-   Open **http://localhost:4321** in your browser. Leave the Terminal window open while you use the site. To stop it, click the Terminal window and press `Ctrl + C`.
+   Open **http://localhost:4321** in your browser. A fresh copy has no stories yet; see "Add or edit a story" to download the live ones. Leave the Terminal window open while you use the site. To stop it, click the Terminal window and press `Ctrl + C`.
 
 Next time, you only need to `cd coinncountry` and `npm run dev`.
 
 ## Add or edit a story
 
-1. Copy `content/stories/_template.json` and rename the copy to your story's address, for example `panic-of-1907.json`. The file name must match the `"slug"` inside it.
-2. Fill in the fields. Text goes between quotes. Set `"status"` to `"published"` when it's ready (`"draft"` keeps it hidden).
-3. Put the images in `public/media/<slug>/` (for example `public/media/panic-of-1907/cover.jpg`). A 1600×900 cover works best.
-4. Check your work:
+Stories are written on your computer (or in a Claude cloud session), checked, then uploaded to the live site. The local folders `content/stories/` and `public/media/` are a working copy that Git ignores, so story data never goes into GitHub.
 
-   ```
-   npm run check-stories
-   ```
+**One-time setup: a Netlify token.** The upload script needs two settings:
 
-   It points out a missing comma, a missing image, a title that's too long for Google, and similar problems.
+- `NETLIFY_SITE_ID`: in Netlify, open your project, then **Project configuration > General > Project details** and copy **Project ID**.
+- `NETLIFY_AUTH_TOKEN`: in Netlify, click your avatar, then **User settings > Applications > Personal access tokens > New access token**. Give it a name like "CoinNCountry stories", pick an expiry, and copy the token. Treat it like a password.
 
-5. Refresh the browser. The story is live on the homepage.
+On your computer, put both in a file named `.env` in the project folder (Git ignores it):
+
+```
+NETLIFY_SITE_ID=your-project-id
+NETLIFY_AUTH_TOKEN=your-token
+```
+
+In a Claude cloud session, the token goes in the cloud environment's settings instead (Claude tells you where), never in the chat.
+
+**Steps:**
+
+1. To edit an existing story, first download the live ones: `npm run -s stories:pull`. For a new story, copy `content/stories/_template.json` and rename the copy to your story's address, for example `panic-of-1907.json`. The file name must match the `"slug"` inside it.
+2. Fill in the fields. Text goes between quotes. Set `"status"` to `"published"` when it's ready (`"draft"` uploads it but keeps it hidden).
+3. Put the images in `public/media/<slug>/` (for example `public/media/panic-of-1907/cover.jpg`). A 1600×900 cover works best. JPG, PNG, WebP, AVIF and GIF work.
+4. Preview it: `npm run dev`, then open http://localhost:4321.
+5. Check your work: `npm run check-stories`. It points out a missing comma, a missing image, a title that's too long for Google, and similar problems.
+6. Upload it: `npm run -s stories:upload -- panic-of-1907`. The script checks the story again, uploads it with any new or changed images, and updates the story list. Refresh the live site and it's there.
+
+Other commands:
+
+| Command                                     | What it does                                                          |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| `npm run -s stories:upload -- --all`        | Uploads every story in `content/stories/`.                            |
+| `npm run -s stories:verify`                 | Checks that every local story and image matches the live copy.        |
+| `npm run -s stories:pull`                   | Downloads the live stories and images to your computer.               |
+| `npm run -s stories:remove -- <slug> --yes` | Takes a story and its images off the live site. This can't be undone. |
 
 What the main fields do:
 
@@ -59,22 +80,23 @@ What the main fields do:
 | `yourTake`                | A line or two in your own words. Hidden until you fill it in (you'll see a reminder box while running locally). |
 | `sources`                 | Every source used, shown at the bottom of the story.                                                            |
 
-Brand settings (name, tagline, YouTube and X links, ad placeholders on/off) are in `content/site.json`.
+Brand settings (name, tagline, YouTube and X links, ad placeholders on/off) are in `content/site.json`. They are part of the code, so a change there goes live with the next merge into `main`.
 
 ## How the code is organized
 
 | Folder                  | What's inside                                                                                  |
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `content/`              | The stories (JSON) and brand settings. Moves to Appwrite later.                                |
-| `public/media/`         | Images. Moves to Appwrite Storage later.                                                       |
+| `content/`              | Brand settings, the story template, and your local working copy of stories (not in Git).       |
+| `public/media/`         | The logo, and your local working copy of story images (not in Git).                            |
 | `src/core/`             | The rules: story order, topics, timeline, SEO data, sitemap, story checks. Fully tested.       |
-| `src/adapters/`         | Where stories come from. Today `json-files.ts`; an Appwrite version gets added later.          |
-| `src/site-data.ts`      | The one place pages get their data from. Switching to Appwrite changes one line here.          |
+| `src/adapters/`         | Where stories come from: Netlify Blobs on the live site, the local folders on your computer.   |
+| `src/site-data.ts`      | The one place pages get their data from. Picks Netlify Blobs or the local folders.             |
+| `scripts/`              | `check-stories` and the `stories:*` upload, verify, pull and remove commands.                  |
 | `src/components/`       | Reusable pieces: story card, timeline, Then vs now box, follow buttons, ad slot, video player. |
 | `src/pages/`            | Homepage, story page, all stories, topic pages, About, sitemap.xml and robots.txt.             |
 | `src/styles/global.css` | Colors, fonts and layout.                                                                      |
 
-The site is built with [Astro](https://astro.build) and renders each page on the server when it's requested (SSR). That means Google gets the full page, and new stories show up without rebuilding, which is how it will work with Appwrite too.
+The site is built with [Astro](https://astro.build) and renders each page on the server when it's requested (SSR). That means Google gets the full page, and new stories show up without rebuilding. Pages are never cached, so a reload always shows the latest stories. Images get a new web address whenever they change, so browsers can keep them, and Netlify's Image CDN sends phones a smaller copy.
 
 ## SEO built in
 
@@ -98,7 +120,7 @@ Then open http://localhost:4321. Before going online, set your real address: cre
 
 ## Put it online (Netlify)
 
-Netlify builds the site from the `main` branch on GitHub. The settings live in `netlify.toml`, so in Netlify you only connect the repository and add one environment variable, `SITE_URL` (your site's address, for example `https://coinncountry.netlify.app`). Every merge into `main` publishes a new version, including new or edited story files.
+Netlify builds the site from the `main` branch on GitHub. The settings live in `netlify.toml`, so in Netlify you only connect the repository. Optionally add the environment variable `SITE_URL` once you have your own domain (until then the site uses its Netlify address). Every merge into `main` publishes a new version of the code. Stories don't need a merge: `stories:upload` puts them live directly.
 
 ## For developers (you can skip this)
 
@@ -110,6 +132,9 @@ npm run typecheck      # TypeScript and Astro checks
 npm run lint           # ESLint, including the "keep src/core pure" rules
 npm run format         # Prettier
 ```
+
+- Tests run the stories commands against a local Netlify Blobs server (`tests/blobs-server.ts`), never the live site.
+- In a Claude Code cloud session, run the `stories:*` commands with `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` in front.
 
 - `AGENTS.md` (loaded through `CLAUDE.md`) holds the standing rules for Claude Code. `ARCHITECTURE.md` explains where files go.
 - `.claude/` has the shared Claude Code settings, a hook that runs the tests after every Claude turn, and the `draft-milestone` and `finish-milestone` skills.

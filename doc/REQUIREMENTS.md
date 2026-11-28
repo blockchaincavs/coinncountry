@@ -20,8 +20,9 @@ Source of truth for the plan: the project's `website/website-plan.md` (Nov 27, 2
 
 - GitHub holds code only. Stories and images are content.
 - Now: story metadata in local JSON files, one per story. Adding a story = adding one file.
-- Later: Appwrite DocumentsDB (stories) and Storage (images), read live on each page load; Netlify
-  hosting with deploys from the GitHub `main` branch. Nothing is created in Appwrite until the user says so.
+- Netlify hosting with deploys from the GitHub `main` branch. Stories and images live in Netlify Blobs
+  (not in the repo), read live on each page load; pages are never cached, so a reload shows the latest.
+  Stories are added with an upload script (no admin page).
 
 ## SEO
 
@@ -36,4 +37,4 @@ Source of truth for the plan: the project's `website/website-plan.md` (Nov 27, 2
 
 ## Out of scope (for now)
 
-- Appwrite, newsletter signup, animated scenes, domain and hosting, AdSense code.
+- Newsletter signup, animated scenes, custom domain, AdSense code.

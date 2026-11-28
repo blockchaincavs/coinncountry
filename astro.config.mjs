@@ -11,10 +11,15 @@ try {
   /* no .env file: use the default below */
 }
 
+// Netlify sets NETLIFY=true while it builds. Then stories come from Netlify Blobs and images are
+// resized by the Netlify Image CDN. On your computer, stories come from content/ and public/media/.
+const onNetlify = process.env.NETLIFY === 'true';
+
 export default defineConfig({
   // Your public web address. Set SITE_URL once you buy the domain.
-  site: process.env.SITE_URL || 'http://localhost:4321',
+  // Netlify sets URL to the site's main address while it builds.
+  site: process.env.SITE_URL || process.env.URL || 'http://localhost:4321',
   output: 'server',
-  // Netlify sets NETLIFY=true while it builds. On your computer, `npm start` keeps using Node.
-  adapter: process.env.NETLIFY ? netlify({ includeFiles: ['./content/**/*.json'] }) : node({ mode: 'standalone' }),
+  adapter: onNetlify ? netlify() : node({ mode: 'standalone' }),
+  vite: { define: { __ON_NETLIFY__: JSON.stringify(onNetlify) } },
 });

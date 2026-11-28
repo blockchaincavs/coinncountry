@@ -12,3 +12,10 @@ Thumbs.db
 .idea/
 .vscode/
 .netlify/
+
+# Stories live in Netlify Blobs, not Git. These folders are a local working copy
+# (fill them with `npm run -s stories:pull`). Keep the template and the logo.
+content/stories/*
+!content/stories/_template.json
+public/media/*
+!public/media/logo.png
