@@ -1,0 +1,235 @@
+{
+  "slug": "usd1-stablecoin-depeg",
+  "status": "published",
+  "title": "A dollar for 94 cents: USD1 and the stablecoins that broke before it",
+  "seoTitle": "USD1 Depeg: The Stablecoins That Broke Before It",
+  "description": "World Liberty Financial's USD1 stablecoin slipped to about 94 cents on Nov 28, 2026. TerraUSD and USDC show how differently a broken peg can end.",
+  "dek": "One stablecoin had nothing behind it. One had real cash stuck in a failed bank. This week, a third one slipped. The past says what a stablecoin is really worth: whatever you can turn it into.",
+  "summary": "On Nov 28, 2026, USD1, the stablecoin from the Trump family's World Liberty Financial, traded as low as about 94 cents. Stablecoins have broken before, with very different endings.",
+  "topic": { "name": "Booms & Busts", "slug": "booms-and-busts" },
+  "publishedAt": "2026-11-28",
+  "updatedAt": "2026-11-28",
+  "factCheckedAt": "2026-11-28",
+  "note": "This is a fast-moving story. Prices and facts are as of Nov 28, 2026, and may have changed. It's history, not investment advice.",
+  "cover": {
+    "src": "/media/usd1-stablecoin-depeg/cover.jpg",
+    "alt": "Illustration of a gold one-dollar coin with a crack running down the middle",
+    "credit": "Original illustration by CoinNCountry"
+  },
+  "links": {
+    "youtubeVideoId": "",
+    "videoMinutes": 0,
+    "xPostUrl": ""
+  },
+  "shorts": [
+    {
+      "title": "A dollar for 94 cents?",
+      "cover": "/media/usd1-stablecoin-depeg/short18.jpg",
+      "youtubeId": ""
+    }
+  ],
+  "keyFacts": [
+    "On Nov 28, 2026, USD1 traded as low as about $0.94 on Binance, then climbed back near $1 within hours.",
+    "Only BitGo clients can redeem USD1 for $1. Everyone else has to sell it on the market.",
+    "TerraUSD had no cash behind it. Its collapse with Luna in May 2022 is put at $40 billion.",
+    "In March 2023, $3.3 billion of USDC's reserves were stuck at the failed Silicon Valley Bank, and USDC fell to about 87 cents.",
+    "USDC was back to $1 once redemptions reopened on Monday, March 13, 2023."
+  ],
+  "timeline": [
+    {
+      "year": 2022,
+      "label": "TerraUSD and Luna collapse",
+      "home": true,
+      "image": "/media/usd1-stablecoin-depeg/timeline-2022.jpg"
+    },
+    {
+      "year": 2023,
+      "label": "USDC is stuck in a failed bank over a weekend",
+      "home": true,
+      "image": "/media/usd1-stablecoin-depeg/timeline-2023.jpg"
+    },
+    { "year": 2025, "label": "A Senate Democrat opens a probe into World Liberty and USD1" },
+    {
+      "year": 2026,
+      "label": "USD1 slips to about 94 cents",
+      "home": true,
+      "image": "/media/usd1-stablecoin-depeg/timeline-2026.jpg"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "the-dip",
+      "title": "A dollar for 94 cents",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A stablecoin has one job: always be worth one dollar. USD1, issued by World Liberty Financial, the crypto company tied to the Trump family, is built to do exactly that."
+        },
+        {
+          "type": "p",
+          "text": "On Nov 28, 2026, it didn't. USD1 traded as low as about 94 cents on Binance and about 95 cents on Coinbase. The same morning, World Liberty's own WLFI token lost roughly half its value. Within an hour or two, depending on whose data you read, USD1 was back near a dollar."
+        },
+        {
+          "type": "p",
+          "text": "Stablecoins have broken before, and two famous cases ended in completely different ways."
+        }
+      ]
+    },
+    {
+      "id": "terrausd",
+      "title": "Case one: TerraUSD, nothing behind it",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TerraUSD, or UST, promised a steady dollar without holding a pile of dollars. Instead of liquid assets, it relied on trading incentives tied to its sister coin, Luna, to hold the peg."
+        },
+        {
+          "type": "p",
+          "text": "In May 2022, the incentives stopped working. UST and Luna collapsed together, and the loss is put at about $40 billion. Neither came back."
+        },
+        {
+          "type": "p",
+          "text": "Its founder, Do Kwon, pleaded guilty to fraud charges. On Dec 11, 2025, a federal judge in Manhattan sentenced him to 15 years in prison."
+        },
+        { "type": "quote", "text": "A promise to be worth a dollar is only as good as what's behind it." }
+      ]
+    },
+    {
+      "id": "usdc",
+      "title": "Case two: USDC, real cash on a bad weekend",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "USDC was different. It held real reserves, about $40 billion of them, in cash and short-term U.S. Treasuries."
+        },
+        {
+          "type": "p",
+          "text": "Then, on Friday, March 10, 2023, Silicon Valley Bank failed. That night, USDC's issuer, Circle, said $3.3 billion of its reserves were stuck there. Circle could only process cash-outs during U.S. banking hours, and the banks were closed for the weekend. Holders who wanted out had to sell, and USDC slid to about 87 cents."
+        },
+        {
+          "type": "p",
+          "text": "On Sunday evening, the Treasury, the Federal Reserve and the FDIC announced that Silicon Valley Bank's depositors would be protected. USDC jumped back, and it was fully at $1 once Circle reopened redemptions on Monday."
+        }
+      ]
+    },
+    {
+      "id": "cash-out",
+      "title": "What a stablecoin is really worth",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Put the two cases side by side and one lesson stands out. A stablecoin is worth a dollar only if you can actually turn it into a dollar."
+        },
+        {
+          "type": "thenNow",
+          "then": {
+            "label": "Then · March 2023",
+            "text": "USDC had real reserves, but cash-outs ran only during U.S. banking hours. With the banks closed for the weekend, it slid to about 87 cents."
+          },
+          "now": {
+            "label": "Now · Nov 28, 2026",
+            "text": "Only BitGo clients can redeem USD1 for $1. Everyone else had to sell, and big traders bought the cheap coins and redeemed them for a dollar each."
+          }
+        },
+        {
+          "type": "p",
+          "text": "One analysis of USD1's Oct 31, 2026 reserve report found about $3.88 billion in assets backing about 3.85 billion tokens. So far, analysts read this as a problem of liquidity and confidence, not missing money. A reserve wallet linked to World Liberty also sold about $20 million of Ether that day, but the reporting does not show that the sale caused the dip."
+        },
+        {
+          "type": "p",
+          "text": "So far, then, USD1 looks more like USDC than Terra: a short, sharp scare and a quick bounce. That could change, so check today's price before you trust this paragraph."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "So why the scare? Two guesses",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nobody has shown what set off the selling, so this part is just speculation."
+        },
+        {
+          "type": "p",
+          "text": "Maybe it's Congress. Lawmakers have been digging into World Liberty for a while. In May 2025, Sen. Richard Blumenthal (D) sent the company a letter about USD1 and conflicts of interest, and World Liberty's lawyers pushed back. In February 2026, Rep. Ro Khanna (D) asked questions about a reported $500 million stake linked to the UAE. A House Oversight probe is expected as early as 2027. No reporting ties any of it to the dip."
+        },
+        {
+          "type": "p",
+          "text": "Maybe it's AI. In October 2026, Ethereum Foundation researcher Justin Drake warned that, in the worst case, AI could break the math that protects crypto wallets in months rather than years. That's a warning, not a break. Nothing has been cracked, and no one has tied it to USD1."
+        },
+        {
+          "type": "p",
+          "text": "Our guesses could easily be wrong. When the real cause is reported, we'll update this story."
+        }
+      ]
+    }
+  ],
+  "yourTake": "",
+  "sources": [
+    {
+      "title": "USD1 falls 6% to $0.94 on Binance in sharp stablecoin depeg",
+      "publisher": "TokenPost (Nov 28, 2026)",
+      "url": "https://www.tokenpost.com/news/investing/64057"
+    },
+    {
+      "title": "Trump family's USD1 stablecoin loses its dollar peg as World Liberty token crashes",
+      "publisher": "Business Upturn (Nov 28, 2026)",
+      "url": "https://businessupturn.com/usa/money/cryptocurrency/trump-familys-usd1-stablecoin-loses-its-dollar-peg-as-world-liberty-token-crashes/"
+    },
+    {
+      "title": "Justin Sun calls out Trump-backed World Liberty Financial as USD1 stablecoin depegs",
+      "publisher": "CoinGape (Nov 28, 2026)",
+      "url": "https://coingape.com/justin-sun-calls-out-trump-backed-world-liberty-financial-as-usd1-stablecoin-depegs/"
+    },
+    {
+      "title": "USD1 falls to 94 cents as WLFI collapses: is the problem with reserves or access to redemption?",
+      "publisher": "EL7 (Nov 28, 2026)",
+      "url": "https://el7.ai/en/research/wlfi-usd1-depeg-nov-2026"
+    },
+    {
+      "title": "Jump Crypto arbitrages World Liberty Financial's USD1 depeg",
+      "publisher": "Bloomingbit (Nov 28, 2026)",
+      "url": "https://en.bloomingbit.io/feed/news/125437"
+    },
+    {
+      "title": "In the shadow of bank run: lessons from the Silicon Valley Bank failure and its impact on stablecoins",
+      "publisher": "Federal Reserve FEDS Notes (Dec 17, 2025)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/in-the-shadow-of-bank-run-lessons-from-the-silicon-valley-bank-failure-and-its-impact-on-stablecoins-20251217.html"
+    },
+    {
+      "title": "Circle scrambles amid SVB fallout as USDC loses 1:1 peg",
+      "publisher": "Axios (Mar 11, 2023)",
+      "url": "https://www.axios.com/2023/03/11/circle-usdc-peg-svb"
+    },
+    {
+      "title": "USDC stablecoin depegs amid Silicon Valley Bank exposure",
+      "publisher": "Decrypt (Mar 11, 2023)",
+      "url": "https://decrypt.co/123211/usdc-stablecoin-depegs-90-cents-circle-exposure-silicon-valley-bank"
+    },
+    {
+      "title": "Do Kwon sentenced to 15 years in prison over $40 billion Terra crypto collapse",
+      "publisher": "Decrypt (Dec 11, 2025)",
+      "url": "https://decrypt.co/352066/do-kwon-sentenced-15-years-prison-40-billion-terra-crypto-collapse"
+    },
+    {
+      "title": "World Liberty Financial rebuts Senate Democrat's probe into USD1 stablecoin and Trump's crypto ties",
+      "publisher": "The Block (May 16, 2025)",
+      "url": "https://www.theblock.co/post/354624/world-liberty-financial-rebuts-senate-democrats-probe-usd1-stablecoin-trump-crypto-ties"
+    },
+    {
+      "title": "House launches probe into $500 million UAE deal linked to World Liberty Financial",
+      "publisher": "The Block (Feb 5, 2026)",
+      "url": "https://www.theblock.co/post/388607/house-launches-probe-world-liberty-financial"
+    },
+    {
+      "title": "House Oversight Committee may probe Trump family crypto venture World Liberty Financial in 2027",
+      "publisher": "TokenPost via Pluang (Nov 8, 2026)",
+      "url": "https://pluang.com/en/news-feed/pasokan-usd1-turun-dari-puncak-februari-di-bawah-penyelidikan-oversight-dpr"
+    },
+    {
+      "title": "AI could break crypto encryption before quantum, says Ethereum researcher",
+      "publisher": "Decrypt (Oct 8, 2026)",
+      "url": "https://decrypt.co/380402/morning-minute-ethereum-researcher-says-ai-may-break-crypto-encryption-before-quantum"
+    }
+  ]
+}
