@@ -59,3 +59,51 @@ export function youtubeWatchUrl(id: string | undefined): string | undefined {
 export function youtubeEmbedUrl(id: string): string {
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
 }
+
+const X_HOSTS = new Set([
+  'x.com',
+  'www.x.com',
+  'twitter.com',
+  'www.twitter.com',
+  'mobile.twitter.com',
+]);
+const YT_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com']);
+const VIDEO_ID = /^[\w-]{6,}$/;
+
+function parseHttps(value: unknown): URL | undefined {
+  if (typeof value !== 'string' || value.trim() !== value) return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** True for a link to one post on X, like https://x.com/coinncountry/status/123. */
+export function isXPostUrl(value: unknown): boolean {
+  const url = parseHttps(value);
+  return Boolean(url && X_HOSTS.has(url.hostname) && /^\/\w+\/status\/\d+\/?$/.test(url.pathname));
+}
+
+/** True for a link to one YouTube video or Short (watch?v=, /shorts/, /live/ or youtu.be/). */
+export function isYoutubeVideoUrl(value: unknown): boolean {
+  const url = parseHttps(value);
+  if (!url) return false;
+  if (url.hostname === 'youtu.be') return VIDEO_ID.test(url.pathname.slice(1));
+  if (!YT_HOSTS.has(url.hostname)) return false;
+  if (url.pathname === '/watch') return VIDEO_ID.test(url.searchParams.get('v') ?? '');
+  return /^\/(shorts|live)\/[\w-]{6,}\/?$/.test(url.pathname);
+}
+
+/**
+ * The story's own YouTube and X links for the follow buttons. Anything empty or not a proper
+ * link is left out, so the buttons fall back to the channel pages.
+ */
+export function storyFollowLinks(links: Story['links']): { youtubeUrl?: string; xUrl?: string } {
+  const youtubeUrl = isYoutubeVideoUrl(links?.youtubeUrl)
+    ? links?.youtubeUrl
+    : youtubeWatchUrl(links?.youtubeVideoId);
+  const xUrl = isXPostUrl(links?.xPostUrl) ? links?.xPostUrl : undefined;
+  return { youtubeUrl, xUrl };
+}

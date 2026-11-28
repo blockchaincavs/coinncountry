@@ -98,6 +98,30 @@ describe('storyProblems', () => {
     ]);
   });
 
+  it('accepts empty links and proper YouTube and X links', () => {
+    const links = { youtubeVideoId: '', videoMinutes: 0, youtubeUrl: '', xPostUrl: '' };
+    expect(storyProblems(file({ ...story(), links }), yes)).toEqual([]);
+    const set = {
+      youtubeUrl: 'https://youtube.com/shorts/abc123XYZ',
+      xPostUrl: 'https://x.com/coinncountry/status/1999',
+    };
+    expect(storyProblems(file({ ...story(), links: set }), yes)).toEqual([]);
+  });
+
+  it('reports bad YouTube and X links', () => {
+    const links = {
+      youtubeUrl: 'https://vimeo.com/123456',
+      xPostUrl: 'https://x.com/coinncountry',
+    };
+    expect(storyProblems(file({ ...story(), links }), yes)).toEqual([
+      'links.youtubeUrl should be a YouTube video or Short link, like https://youtube.com/shorts/abc123',
+      'links.xPostUrl should be a link to one X post, like https://x.com/coinncountry/status/123',
+    ]);
+    expect(storyProblems(file({ ...story(), links: 'x.com' }), yes)).toEqual([
+      'links should be an object { ... }',
+    ]);
+  });
+
   it('checks sources', () => {
     expect(storyProblems(file({ ...story(), sources: [] }), yes)).toEqual([
       'add at least one source',

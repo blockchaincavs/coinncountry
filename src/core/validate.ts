@@ -1,4 +1,5 @@
 // Pure checks for story files. The caller passes in how to test whether an image exists.
+import { isXPostUrl, isYoutubeVideoUrl } from './format';
 import { mediaKey } from './media';
 
 export interface StoryFile {
@@ -85,6 +86,19 @@ export function storyProblems(file: StoryFile, imageExists: (path: string) => bo
         p.push(`chapter ${i + 1}, block ${j + 1}: unknown type "${type}"`);
     });
   });
+
+  const links = isRec(s.links) ? s.links : {};
+  if (s.links !== undefined && !isRec(s.links)) p.push('links should be an object { ... }');
+  if (links.youtubeUrl && !isYoutubeVideoUrl(links.youtubeUrl)) {
+    p.push(
+      'links.youtubeUrl should be a YouTube video or Short link, like https://youtube.com/shorts/abc123',
+    );
+  }
+  if (links.xPostUrl && !isXPostUrl(links.xPostUrl)) {
+    p.push(
+      'links.xPostUrl should be a link to one X post, like https://x.com/coinncountry/status/123',
+    );
+  }
 
   if (s.sources !== undefined && arr(s.sources).length === 0) p.push('add at least one source');
   arr(s.sources).forEach((src, i) => {

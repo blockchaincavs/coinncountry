@@ -20,6 +20,7 @@
   "links": {
     "youtubeVideoId": "",
     "videoMinutes": 0,
+    "youtubeUrl": "",
     "xPostUrl": ""
   },
   "shorts": [

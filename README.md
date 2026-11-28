@@ -73,7 +73,8 @@ What the main fields do:
 | `seoTitle`, `description` | What Google and link previews show.                                                                             |
 | `topic`                   | The section (for example Presidents). A new topic gets its own page and menu link automatically.                |
 | `links.youtubeVideoId`    | The ID at the end of a YouTube link (`youtube.com/watch?v=`**`THIS_PART`**). Adds the play button on the story. |
-| `links.xPostUrl`          | The full link to the story's X post or thread.                                                                  |
+| `links.youtubeUrl`        | Full link to the story's YouTube video or Short. The "Watch" button links there. Empty = the channel.           |
+| `links.xPostUrl`          | Full link to the story's X post (`x.com/<name>/status/<number>`). Empty = the X profile.                        |
 | `shorts`                  | Short covers for the "Seen it on Shorts?" row.                                                                  |
 | `timeline`                | Dates in the story. `"home": true` puts that date on the homepage timeline.                                     |
 | `chapters`                | The story text. Each block is a paragraph (`p`), a big pull quote (`quote`), or a Then vs now box (`thenNow`).  |
