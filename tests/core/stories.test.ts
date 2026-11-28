@@ -9,6 +9,8 @@ import {
   shownCount,
   STORIES_PER_AD,
   STORIES_PER_PAGE,
+  timelineWindow,
+  HOME_TIMELINE_SIZE,
   topicsOf,
   withAds,
 } from '../../src/core/stories';
@@ -190,5 +192,45 @@ describe('pagedList', () => {
   it('accepts another ad spacing and treats bad values as 1', () => {
     expect(shape(5, 2, 2)).toBe('1,2,ad1-,3-,4-,ad2-,5-');
     expect(shape(3, 2, 0)).toBe('1,ad1,2,ad2-,3-');
+  });
+});
+
+describe('timelineWindow', () => {
+  const years = [1770, 1800, 1850, 1900, 1950, 2000].map((year) => ({ year }));
+  const pick = (rng: number, size = 3) =>
+    timelineWindow(years, size, () => rng).map((t) => t.year);
+
+  it('shows two rows of four on the homepage', () => {
+    expect(HOME_TIMELINE_SIZE).toBe(8);
+  });
+
+  it('returns everything when there are no more entries than fit', () => {
+    expect(pick(0.5, 6)).toEqual([1770, 1800, 1850, 1900, 1950, 2000]);
+    expect(pick(0.5, 10)).toHaveLength(6);
+    expect(timelineWindow([], 8, () => 0)).toEqual([]);
+  });
+
+  it('starts at the entry the random number lands on', () => {
+    expect(pick(0)).toEqual([1770, 1800, 1850]);
+    expect(pick(0.5)).toEqual([1900, 1950, 2000]);
+  });
+
+  it('loops back to the oldest years and keeps the result in year order', () => {
+    expect(pick(0.84)).toEqual([1770, 1800, 2000]);
+    expect(pick(0.999)).toEqual([1770, 1800, 2000]);
+  });
+
+  it('copes with an rng that returns exactly 1', () => {
+    expect(pick(1)).toEqual([1770, 1800, 2000]);
+  });
+
+  it('gives every entry an equal number of starting points', () => {
+    const seen = new Map<number, number>();
+    for (let i = 0; i < years.length; i++) {
+      for (const t of timelineWindow(years, 3, () => i / years.length)) {
+        seen.set(t.year, (seen.get(t.year) ?? 0) + 1);
+      }
+    }
+    expect([...seen.values()]).toEqual([3, 3, 3, 3, 3, 3]);
   });
 });
