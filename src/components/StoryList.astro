@@ -5,6 +5,8 @@
 import StoryCard from './StoryCard.astro';
 import AdSlot from './AdSlot.astro';
 import type { SiteSettings, Story } from '../core/types';
+import { slotContent } from '../core/ads';
+import { ADS } from '../site-data';
 import { pagedList, shownCount, STORIES_PER_AD, STORIES_PER_PAGE } from '../core/stories';
 
 interface Props {
@@ -15,6 +17,8 @@ const { site, stories } = Astro.props;
 const shown = shownCount(Astro.url.searchParams.get('show'), stories.length);
 const entries = pagedList(stories, shown);
 const left = stories.length - shown;
+// On the live site before AdSense has ad units, the ad rows are left out entirely.
+const adRows = slotContent(ADS, 'leaderboard') !== 'none';
 ---
 <div class="story-list" data-story-list>
   {entries.map((x) =>
@@ -22,7 +26,7 @@ const left = stories.length - shown;
       <div class="story-list__entry" data-story hidden={x.hidden}>
         <StoryCard story={x.item} headingLevel={2} />
       </div>
-    ) : (
+    ) : adRows && (
       <div class="story-list__entry" data-ad-after={x.n * STORIES_PER_AD} hidden={x.hidden}>
         <AdSlot site={site} size="leaderboard" label={`Ad slot · 728×90 between stories (#${x.n})`} />
       </div>
@@ -65,6 +69,8 @@ const left = stories.length - shown;
       // Move keyboard focus to the first new story so the reader carries on from there.
       cards[first]?.querySelector<HTMLElement>('h2 a')?.focus();
       if (shown >= cards.length) btn.hidden = true;
+      // Fill any AdSense ads that just became visible (see BaseLayout).
+      (window as { ccFillAds?: () => void }).ccFillAds?.();
     });
   });
 </script>

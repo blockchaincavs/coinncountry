@@ -104,9 +104,14 @@ The site is built with [Astro](https://astro.build) and renders each page on the
 - `/sitemap.xml` and `/robots.txt` are generated from the stories. robots.txt allows every crawler, including AI search and training bots.
 - Key facts near the top of each story, dated fact checks and a numbered source list.
 
-## Ads
+## Ads (Google AdSense)
 
-`src/components/AdSlot.astro` is the one place ads live. For now each slot is a dashed placeholder box. Turn them off with `"showAdPlaceholders": false` in `content/site.json`. When AdSense is approved, its code goes into that one file.
+`src/components/AdSlot.astro` is the one place ads live. Ads stay off until you add your AdSense publisher ID:
+
+1. In Netlify: **Site configuration → Environment variables → Add a variable**. Key `ADSENSE_PUBLISHER_ID`, value your ID from AdSense (looks like `pub-1234567890123456`).
+2. **Deploys → Trigger deploy → Deploy site**, so the new value is used.
+
+Then the live site loads the AdSense code and serves `/ads.txt`. Ads only run on the live site, never on your computer or on previews. On your computer, each slot shows a dashed placeholder box (turn them off with `"showAdPlaceholders": false` in `content/site.json`). Once AdSense gives you ad units, their numbers go in `"adUnits"` in `content/site.json`, for example `{ "leaderboard": "1234567890" }` (sizes: `leaderboard`, `billboard`, `rectangle`, `skyscraper`, `in-article`).
 
 ## Run the finished version (like the real server will)
 

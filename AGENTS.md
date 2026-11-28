@@ -76,3 +76,6 @@
 - `@netlify/blobs/server` is ESM-only, so Jest (CommonJS) starts it in a child process
   (`tests/blobs-server.ts`). Name helper files so `.ts` and `.mjs` don't share a base name (Jest picks the `.mjs`).
 - Read the Blobs index with `consistency: 'strong'`; the default (eventual) can show a story list up to 60 s old.
+- Pages have a nonce-based CSP: the middleware adds the nonce to every `<script>` tag. Never add inline
+  `onclick=` style handlers or `javascript:` links (the CSP blocks them); use a `<script>` instead.
+- `ADSENSE_PUBLISHER_ID` and Netlify's `CONTEXT` are read at build time, so changing them needs a redeploy.

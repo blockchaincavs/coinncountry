@@ -1,27 +1,38 @@
 ---
+// About page, written in the owner's own voice (first person). Also holds the Contact section
+// (linked from the footer as /about#contact). The email comes from "contactEmail" in content/site.json.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FollowButtons from '../components/FollowButtons.astro';
 import { loadSiteData } from '../site-data';
 
 const { site, topics } = await loadSiteData();
 ---
-<BaseLayout site={site} topics={topics} title="About and how we make our stories" description={`How ${site.name} researches, fact-checks and makes its history stories.`}>
+<BaseLayout site={site} topics={topics} title="About" description={`Who's behind ${site.name}, how the stories get made, and how to get in touch.`}>
   <header class="page-head">
     <span class="label label--red">About</span>
-    <h1>How we make our stories</h1>
+    <h1>About {site.name}</h1>
     <p>{site.tagline}</p>
   </header>
   <div class="prose">
-    <p>{site.name} tells short, surprising stories from American and economic history: bubbles and crashes, money, presidents, and the history behind today's tech and finance headlines. Each story also comes as a YouTube video or Short and a post on X.</p>
+    <p>I started {site.name} to tell short, surprising stories from American and economic history. Bubbles and crashes, money, frauds, presidents, and the history behind today's tech and finance headlines. Most stories here also have a YouTube video or Short and a post on X.</p>
 
-    <h2>Researched and fact-checked</h2>
-    <p>Every fact in a story is checked against published sources before it goes up, and those sources are listed at the bottom of each story with the date we checked them. When we guess at why someone did something, we say so plainly, usually with a "maybe."</p>
-
-    <h2>Made with help from AI tools</h2>
-    <p>We use AI tools to help with drafting, illustrations and video narration. The research, the fact checking, the angle of each story and the final say are ours.</p>
+    <h2>How I make the stories</h2>
+    <p>Every story is checked against published sources before it goes up, and those sources are listed at the bottom of each one. Sometimes I take a guess at why someone did what they did. When I do, I say so, usually with a "maybe."</p>
+    <p>I use AI tools to help with research, writing, the illustrations and the video narration. I pick the stories and the angle, and nothing goes up until I've signed off on it.</p>
 
     <h2>Not financial advice</h2>
-    <p>Stories about money, markets and crypto are history, not investment advice.</p>
+    <p>The stories about money, markets and crypto are history, not investment advice.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>
+      Got a story idea, or think I got something wrong?
+      {site.contactEmail ? (
+        <>Email me at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>, or message me on <a href={site.x.url}>X</a>.</>
+      ) : (
+        <>Message me on <a href={site.x.url}>X</a> or leave a comment on <a href={site.youtube.url}>YouTube</a>.</>
+      )}
+      If it's a correction, send the story's name and a source, and I'll check it and fix the story.
+    </p>
 
     <h2>Follow along</h2>
     <FollowButtons site={site} row big />

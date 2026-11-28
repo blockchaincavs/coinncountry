@@ -8,6 +8,10 @@ export interface SiteSettings {
   youtube: { url: string; handle: string };
   x: { url: string; handle: string };
   showAdPlaceholders: boolean;
+  /** AdSense ad unit IDs per slot size, e.g. { "leaderboard": "1234567890" } (src/core/ads.ts). */
+  adUnits?: Record<string, string>;
+  /** Optional public contact email shown in the Contact section of the About page. */
+  contactEmail?: string;
 }
 
 export interface Topic {

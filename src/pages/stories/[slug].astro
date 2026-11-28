@@ -41,7 +41,6 @@ const adAfter = adBreaks(story.chapters.length);
       <p class="label story__byline">
         By {site.name} · Published <time datetime={story.publishedAt}>{shortDate(story.publishedAt)}</time>
         {story.updatedAt && story.updatedAt !== story.publishedAt && <> · Updated <time datetime={story.updatedAt}>{shortDate(story.updatedAt)}</time></>}
-        {story.factCheckedAt && <> · <a href="#sources">Fact-checked {shortDate(story.factCheckedAt)}</a></>}
       </p>
     </header>
 

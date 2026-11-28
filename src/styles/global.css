@@ -344,6 +344,27 @@ button:focus-visible {
   height: 280px;
   margin: 0;
 }
+/* A real AdSense ad: no dashed border, and the box keeps at least the slot's height while the ad
+   loads, so the text below doesn't jump (it may grow if Google sends a taller ad). */
+.ad-slot--live {
+  display: block;
+  padding: 0;
+  border: 0;
+  height: auto;
+}
+.ad-slot--live.ad-slot--leaderboard,
+.ad-slot--live.ad-slot--billboard {
+  min-height: 90px;
+}
+.ad-slot--live.ad-slot--rectangle {
+  min-height: 250px;
+}
+.ad-slot--live.ad-slot--skyscraper {
+  min-height: 600px;
+}
+.ad-slot--live.ad-slot--in-article {
+  min-height: 280px;
+}
 
 /* ---------- Homepage: lead + side stories ---------- */
 
