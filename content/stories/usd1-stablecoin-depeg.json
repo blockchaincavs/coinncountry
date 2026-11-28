@@ -1,12 +1,15 @@
 {
   "slug": "usd1-stablecoin-depeg",
   "status": "published",
-  "title": "A dollar for 94 cents: USD1 and the stablecoins that broke before it",
-  "seoTitle": "USD1 Depeg: The Stablecoins That Broke Before It",
+  "title": "Trump Family Token Crashed! USD1 and the stablecoins that broke before it",
+  "seoTitle": "Trump Family Token Crashed: USD1 and Past Stablecoin Breaks",
   "description": "World Liberty Financial's USD1 stablecoin slipped to about 94 cents on Nov 28, 2026. TerraUSD and USDC show how differently a broken peg can end.",
   "dek": "One stablecoin had nothing behind it. One had real cash stuck in a failed bank. This week, a third one slipped. The past says what a stablecoin is really worth: whatever you can turn it into.",
-  "summary": "On Nov 28, 2026, USD1, the stablecoin from the Trump family's World Liberty Financial, traded as low as about 94 cents. Stablecoins have broken before, with very different endings.",
-  "topic": { "name": "Booms & Busts", "slug": "booms-and-busts" },
+  "summary": "On Nov 28, 2026, WLFI, the token of the Trump family's World Liberty Financial, lost roughly half its value, and its USD1 stablecoin traded as low as about 94 cents. Stablecoins have broken before, with very different endings.",
+  "topic": {
+    "name": "Booms & Busts",
+    "slug": "booms-and-busts"
+  },
   "publishedAt": "2026-11-28",
   "updatedAt": "2026-11-28",
   "factCheckedAt": "2026-11-28",
@@ -23,7 +26,7 @@
   },
   "shorts": [
     {
-      "title": "A dollar for 94 cents?",
+      "title": "Trump Family Token Crashed!",
       "cover": "/media/usd1-stablecoin-depeg/short18.jpg",
       "youtubeId": ""
     }
@@ -48,7 +51,10 @@
       "home": true,
       "image": "/media/usd1-stablecoin-depeg/timeline-2023.jpg"
     },
-    { "year": 2025, "label": "A Senate Democrat opens a probe into World Liberty and USD1" },
+    {
+      "year": 2025,
+      "label": "A Senate Democrat opens a probe into World Liberty and USD1"
+    },
     {
       "year": 2026,
       "label": "USD1 slips to about 94 cents",
@@ -91,7 +97,10 @@
           "type": "p",
           "text": "Its founder, Do Kwon, pleaded guilty to fraud charges. On Dec 11, 2025, a federal judge in Manhattan sentenced him to 15 years in prison."
         },
-        { "type": "quote", "text": "A promise to be worth a dollar is only as good as what's behind it." }
+        {
+          "type": "quote",
+          "text": "A promise to be worth a dollar is only as good as what's behind it."
+        }
       ]
     },
     {
