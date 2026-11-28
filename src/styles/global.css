@@ -580,11 +580,58 @@ button:focus-visible {
   gap: 32px;
   padding: 32px 0;
 }
-.story-list > .ad-slot {
+/* Each card or ad sits in a wrapper so "Show more" can hide it; the wrapper itself takes no space. */
+.story-list__entry {
+  display: contents;
+}
+.story-list__entry[hidden] {
+  display: none;
+}
+.story-list .ad-slot {
   /* An ad between story cards takes a whole row of the grid. */
   grid-column: 1 / -1;
   width: 100%;
   margin: 0 auto;
+}
+
+/* "Show more stories" under a story list. */
+.show-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 32px;
+}
+.show-more__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 32px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.show-more__btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.show-more__btn[hidden] {
+  display: none;
+}
+.show-more__count {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 .story-list .card-side {
   border-bottom: 0;

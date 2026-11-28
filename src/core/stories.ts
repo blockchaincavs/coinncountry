@@ -81,3 +81,40 @@ export function withAds<T>(items: T[], every: number = STORIES_PER_AD): ListItem
   });
   return out;
 }
+
+/** How many stories a list shows at first, and how many more each "Show more" press adds. A multiple of STORIES_PER_AD keeps ads evenly spaced. */
+export const STORIES_PER_PAGE = 9;
+
+/**
+ * How many stories to show, from the page's `?show=` value. Anything missing or invalid means one page.
+ * Rounds up to a whole page and never goes past the list's length.
+ */
+export function shownCount(
+  param: string | null | undefined,
+  total: number,
+  step: number = STORIES_PER_PAGE,
+): number {
+  const size = Math.max(1, Math.floor(step));
+  const asked = Number(param);
+  const pages = Number.isFinite(asked) && asked > size ? Math.ceil(asked / size) : 1;
+  return Math.max(0, Math.min(pages * size, total));
+}
+
+export type PagedListItem<T> = ListItem<T> & { hidden: boolean };
+
+/**
+ * `withAds`, with every story after the first `shown` (and every ad below them) marked hidden.
+ * The "Show more" button takes the place of the ad that would sit right after the last shown story.
+ */
+export function pagedList<T>(
+  items: T[],
+  shown: number,
+  every: number = STORIES_PER_AD,
+): PagedListItem<T>[] {
+  const step = Math.max(1, Math.floor(every));
+  let before = 0; // stories placed so far
+  return withAds(items, step).map((x) => {
+    if (x.kind === 'item') return { ...x, hidden: before++ >= shown };
+    return { ...x, hidden: x.n * step >= shown };
+  });
+}
