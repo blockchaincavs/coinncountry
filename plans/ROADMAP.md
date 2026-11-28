@@ -6,8 +6,8 @@ The Definition of Done is in `AGENTS.md`.
 
 - [x] **M0** Local site: Astro SSR, JSON stories, homepage, story/topic/about pages, SEO, ad placeholders,
       3 launch stories, scaffolding tooling (PR #1)
-- [ ] **M1** Production on Netlify: stories and images in Netlify Blobs, upload script, no page caching,
-      Image CDN, migration of the 9 stories out of the repo (`plans/active/M1-netlify-blobs-production.md`)
+- [x] **M1** Production on Netlify: stories and images in Netlify Blobs, upload script, no page caching,
+      Image CDN, migration of the 9 stories out of the repo (PR #10)
 
 ## Open decisions
 

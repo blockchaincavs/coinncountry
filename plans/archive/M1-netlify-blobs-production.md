@@ -42,9 +42,15 @@ with an upload script (no admin page). Production-ready, no corners cut.
 2. After the token is set: `npm run -s stories:upload -- --all`, then `npm run -s stories:verify`,
    then open the Netlify site and a story page.
 
+Results (Nov 28): uploaded 9 stories and 29 images to the live store; verify found no differences.
+On the deploy preview, every page returned 200 with `Cache-Control: no-cache` (Netlify cache
+bypassed), an unknown story 404, `/m/` images 200 `immutable`, and the Image CDN turned a 117 KB
+cover into a 15 KB WebP at 800 px. The story files were then removed from Git (kept locally, ignored).
+
 ## Migration
 
-1. User creates the Netlify token and gives the project ID (README, "Add or edit a story").
+1. User saves a Netlify token as a cloud Network secret for api.netlify.com (README, "Add or edit a story").
+   Claude found the project ID through the API.
 2. `stories:upload -- --all`, then `stories:verify` must report no differences.
 3. Only then: `git rm --cached` the story JSON files and story images (kept locally, ignored by Git).
 4. User merges `dev` into `main`. Before step 2, merging would show an error page on the live site.
