@@ -2,6 +2,7 @@
 // Story hero: the YouTube video if the story has one, otherwise the cover image.
 // The video loads only when the reader presses play (keeps the page fast).
 import type { Story } from '../core/types';
+import { image } from '../site-data';
 
 interface Props {
   story: Story;
@@ -9,10 +10,11 @@ interface Props {
 const { story } = Astro.props;
 const id = story.links?.youtubeVideoId;
 const minutes = story.links?.videoMinutes;
+const img = image(story.cover.src);
 ---
 <figure class="hero">
   <div class="hero__frame" data-youtube-id={id || undefined}>
-    <img src={story.cover.src} alt={story.cover.alt} width="1600" height="900" fetchpriority="high" />
+    <img src={img.src} srcset={img.srcset} sizes={img.srcset && '(min-width: 1100px) 1100px, 100vw'} alt={story.cover.alt} width="1600" height="900" fetchpriority="high" />
     {id && (
       <button class="hero__play" type="button" aria-label="Play the video">
         <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:5px"><path d="M6 4l14 8-14 8z" fill="#fff" /></svg>

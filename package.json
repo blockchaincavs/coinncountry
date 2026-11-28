@@ -8,6 +8,10 @@
     "build": "astro build",
     "start": "node ./dist/server/entry.mjs",
     "check-stories": "tsx scripts/check-stories.ts",
+    "stories:upload": "tsx scripts/stories.ts upload",
+    "stories:verify": "tsx scripts/stories.ts verify",
+    "stories:pull": "tsx scripts/stories.ts pull",
+    "stories:remove": "tsx scripts/stories.ts remove",
     "tests": "jest --silent --coverage --coverageReporters=text-summary",
     "typecheck": "astro check --minimumSeverity warning",
     "lint": "eslint . --quiet",
@@ -16,6 +20,7 @@
   "dependencies": {
     "@astrojs/netlify": "8.2.14",
     "@astrojs/node": "11.1.14",
+    "@netlify/blobs": "11.1.12",
     "astro": "7.4.13"
   },
   "devDependencies": {

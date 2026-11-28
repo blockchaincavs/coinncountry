@@ -1,5 +1,5 @@
 ---
-// Homepage. Everything here is built from the story JSON files.
+// Homepage. Everything here is built from the stories (Netlify Blobs live, content/ on your computer).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoryCard from '../components/StoryCard.astro';
 import Timeline from '../components/Timeline.astro';
@@ -18,6 +18,9 @@ const shorts = shortsRow(stories, 4);
 const timelineShown = timelineWindow(timeline, HOME_TIMELINE_SIZE, Math.random);
 ---
 <BaseLayout masthead site={site} topics={topics} description={site.description} jsonLd={homeJsonLd(site, Astro.site ?? Astro.url)}>
+  {stories.length === 0 && import.meta.env.DEV && (
+    <p class="story-note">No stories on this computer yet. To see the live ones, run <code>npm run -s stories:pull</code> (see the README), or add a story to <code>content/stories/</code>.</p>
+  )}
   {lead && (
     <div class="front">
       <div class="front__lead"><StoryCard story={lead} variant="lead" headingLevel={2} /></div>

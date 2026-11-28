@@ -2,6 +2,7 @@
 // The Ledger timeline on the homepage. Each story marks some of its years with "home": true.
 // The homepage passes in a random slice (two rows); small screens show the first four of it.
 import type { HomeTimelineItem } from '../core/stories';
+import { image } from '../site-data';
 
 interface Props {
   items: HomeTimelineItem[];
@@ -18,12 +19,13 @@ const yearColors: Record<string, string> = { '#c99a1e': '#7a5c0c' };
     <ol class="timeline__items">
       {items.map((t, i) => {
         const dot = colors[i % colors.length] ?? '#1f1a14';
+        const img = image(t.image || t.story.cover.src, [480, 800]);
         return (
           <li class="timeline__item" style={`--dot:${dot};--year:${yearColors[dot] || dot}`}>
             <a href={`/stories/${t.story.slug}`}>
               <span class="timeline__dot" aria-hidden="true"></span>
               <span class="timeline__year">{t.year}</span>
-              <img class="timeline__img" src={t.image || t.story.cover.src} alt="" width="1600" height="900" loading="lazy" />
+              <img class="timeline__img" src={img.src} srcset={img.srcset} sizes={img.srcset && '(min-width: 900px) 25vw, 50vw'} alt="" width="1600" height="900" loading="lazy" />
               <span class="timeline__label">{t.label}</span>
             </a>
           </li>

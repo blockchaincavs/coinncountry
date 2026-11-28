@@ -1,4 +1,5 @@
 // Pure checks for story files. The caller passes in how to test whether an image exists.
+import { mediaKey } from './media';
 
 export interface StoryFile {
   fileName: string;
@@ -67,7 +68,13 @@ export function storyProblems(file: StoryFile, imageExists: (path: string) => bo
     ...arr(s.shorts).map((x) => (isRec(x) ? str(x.cover) : '')),
     ...arr(s.timeline).map((t) => (isRec(t) ? str(t.image) : '')),
   ].filter((i) => i.startsWith('/'));
-  for (const img of images) if (!imageExists(img)) p.push(`image not found: public${img}`);
+  for (const img of images) {
+    if (!mediaKey(img)) {
+      p.push(
+        `image "${img}" should look like /media/<story-slug>/cover.jpg (jpg, png, webp, avif or gif)`,
+      );
+    } else if (!imageExists(img)) p.push(`image not found: public${img}`);
+  }
 
   arr(s.chapters).forEach((c, i) => {
     const ch = isRec(c) ? c : {};

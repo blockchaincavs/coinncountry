@@ -57,18 +57,32 @@ describe('storyProblems', () => {
   it('reports missing images and alt text', () => {
     const s = {
       ...story(),
-      cover: { src: '/media/missing.jpg' },
-      shorts: [{ title: 'S', cover: '/media/s.jpg' }, 'junk'],
+      cover: { src: '/media/a/missing.jpg' },
+      shorts: [{ title: 'S', cover: '/media/a/s.jpg' }, 'junk'],
       timeline: [{ year: 1, label: 'L', image: 'https://cdn.example.com/a.jpg' }, null],
     };
-    const p = storyProblems(file(s), (img) => img === '/media/s.jpg');
+    const p = storyProblems(file(s), (img) => img === '/media/a/s.jpg');
     expect(p).toEqual([
       'cover needs "alt" text describing the image',
-      'image not found: public/media/missing.jpg',
+      'image not found: public/media/a/missing.jpg',
     ]);
     expect(storyProblems(file({ ...story(), cover: 'x' }), yes)).toEqual([
       'cover needs "alt" text describing the image',
     ]);
+  });
+
+  it('reports images outside /media/<story-slug>/ or of an unknown type', () => {
+    const s = story({
+      cover: { src: '/media/loose.jpg', alt: 'A' },
+      shorts: [
+        { title: 'S', cover: '/media/a/../b/x.jpg' },
+        { title: 'T', cover: '/media/a/clip.mp4' },
+      ],
+    });
+    const p = storyProblems(file(s), yes);
+    expect(p).toHaveLength(3);
+    for (const line of p)
+      expect(line).toMatch(/should look like \/media\/<story-slug>\/cover\.jpg/);
   });
 
   it('checks chapters and block types', () => {
