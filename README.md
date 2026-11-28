@@ -77,7 +77,6 @@ What the main fields do:
 | `shorts`                  | Short covers for the "Seen it on Shorts?" row.                                                                  |
 | `timeline`                | Dates in the story. `"home": true` puts that date on the homepage timeline.                                     |
 | `chapters`                | The story text. Each block is a paragraph (`p`), a big pull quote (`quote`), or a Then vs now box (`thenNow`).  |
-| `yourTake`                | A line or two in your own words. Hidden until you fill it in (you'll see a reminder box while running locally). |
 | `sources`                 | Every source used, shown at the bottom of the story.                                                            |
 
 Brand settings (name, tagline, YouTube and X links, ad placeholders on/off) are in `content/site.json`. They are part of the code, so a change there goes live with the next merge into `main`.

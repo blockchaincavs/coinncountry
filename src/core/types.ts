@@ -82,6 +82,5 @@ export interface Story {
   keyFacts?: string[];
   timeline?: TimelineEntry[];
   chapters: Chapter[];
-  yourTake?: string;
   sources: Source[];
 }
