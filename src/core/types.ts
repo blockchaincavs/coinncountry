@@ -10,7 +10,7 @@ export interface SiteSettings {
   showAdPlaceholders: boolean;
   /** AdSense ad unit IDs per slot size, e.g. { "leaderboard": "1234567890" } (src/core/ads.ts). */
   adUnits?: Record<string, string>;
-  /** Optional public contact email shown on the Contact page. */
+  /** Optional public contact email shown in the Contact section of the About page. */
   contactEmail?: string;
 }
 

@@ -52,7 +52,7 @@ describe('sitemapXml', () => {
     );
     expect(xml).toContain('<loc>https://coinncountry.com/</loc><lastmod>2026-11-28</lastmod>');
     expect(xml).toContain('<loc>https://coinncountry.com/about</loc></url>');
-    expect(xml).toContain('<loc>https://coinncountry.com/contact</loc></url>');
+    expect(xml).not.toContain('/contact');
     expect(xml).toContain('<loc>https://coinncountry.com/privacy</loc></url>');
     expect(xml).toContain('<loc>https://coinncountry.com/topics/money</loc>');
     expect(xml).toContain(

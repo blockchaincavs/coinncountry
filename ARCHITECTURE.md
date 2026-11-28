@@ -16,7 +16,7 @@ Diagram: [`doc/diagrams/architecture.drawio`](doc/diagrams/architecture.drawio) 
 | `src/site-data.ts`  | Picks the content source (Blobs when built on Netlify) and applies the core rules. The only data entry point for pages.          |
 | `src/middleware.ts` | Adds the security headers and the "never cache pages" headers (`src/core/cache-headers.ts`).                                     |
 | `src/pages/m/`      | Serves story images from Blobs at versioned addresses `/m/<hash>/<folder>/<file>`.                                               |
-| `src/pages/`        | Astro routes: home, story, all stories, topic, about, contact, privacy, 404, sitemap.xml, robots.txt, ads.txt.                                            |
+| `src/pages/`        | Astro routes: home, story, all stories, topic, about (with contact), privacy, 404, sitemap.xml, robots.txt, ads.txt.                                            |
 | `src/components/`   | Reusable UI: story card, story list (9 at a time + "Show more"), timeline, follow, ads, video.                                   |
 | `src/layouts/`      | Page shell with SEO tags and header/footer.                                                                                      |
 | `content/`          | `site.json` (brand settings, bundled into the site) and `stories/_template.json`. Local story files are gitignored.              |

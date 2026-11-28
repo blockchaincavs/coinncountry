@@ -29,7 +29,7 @@ project's `website/website-plan.md`.
 | `src/core/csp.ts`                          | Page CSP with a nonce (Google's supported AdSense policy), `addNonce`, `nonceFromBytes` |
 | `src/middleware.ts`                        | Fresh nonce per HTML page, adds it to every `<script>`, sends the CSP                   |
 | `src/pages/ads.txt.ts`                     | `/ads.txt` (404 until the publisher ID is set)                                          |
-| `src/pages/privacy.astro`, `contact.astro` | Pages AdSense needs                                                                     |
+| `src/pages/privacy.astro`, `about.astro`   | Privacy page and a Contact section on About (AdSense needs both)                        |
 | `src/components/AdSlot.astro`              | Real ad unit, placeholder (off production) or nothing                                   |
 | `src/layouts/BaseLayout.astro`             | AdSense script + account meta tag, fills visible ad units                               |
 
@@ -48,7 +48,7 @@ project's `website/website-plan.md`.
 ## Manual check
 
 ```bash
-npm run build && npm start   # then open http://localhost:4321/privacy, /contact, /ads.txt
+npm run build && npm start   # then open http://localhost:4321/privacy, /about#contact, /ads.txt
 ```
 
 Expected: pages load, no CSP errors in the browser console, "Show more" still works, `/ads.txt` is 404
