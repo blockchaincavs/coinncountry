@@ -1,0 +1,70 @@
+---
+// A list of story cards with an ad after every 3rd story, used by "All stories" and topic pages.
+// It shows 9 stories at first; "Show more" reveals 9 more each time, so the footer stays close.
+// Without JavaScript the button is a plain link (?show=18) that reloads the page with more stories.
+import StoryCard from './StoryCard.astro';
+import AdSlot from './AdSlot.astro';
+import type { SiteSettings, Story } from '../core/types';
+import { pagedList, shownCount, STORIES_PER_AD, STORIES_PER_PAGE } from '../core/stories';
+
+interface Props {
+  site: SiteSettings;
+  stories: Story[];
+}
+const { site, stories } = Astro.props;
+const shown = shownCount(Astro.url.searchParams.get('show'), stories.length);
+const entries = pagedList(stories, shown);
+const left = stories.length - shown;
+---
+<div class="story-list" data-story-list>
+  {entries.map((x) =>
+    x.kind === 'item' ? (
+      <div class="story-list__entry" data-story hidden={x.hidden}>
+        <StoryCard story={x.item} headingLevel={2} />
+      </div>
+    ) : (
+      <div class="story-list__entry" data-ad-after={x.n * STORIES_PER_AD} hidden={x.hidden}>
+        <AdSlot site={site} size="leaderboard" label={`Ad slot · 728×90 between stories (#${x.n})`} />
+      </div>
+    )
+  )}
+</div>
+{left > 0 && (
+  <div class="show-more" data-show-more>
+    <a class="show-more__btn" href={`?show=${shown + STORIES_PER_PAGE}`} data-step={STORIES_PER_PAGE} data-shown={shown}>
+      Show more stories
+    </a>
+    <p class="show-more__count" aria-live="polite">Showing {shown} of {stories.length}</p>
+  </div>
+)}
+
+<script>
+  // Reveal the next batch of stories in place, without reloading the page.
+  document.querySelectorAll<HTMLElement>('[data-show-more]').forEach((box) => {
+    const list = box.previousElementSibling;
+    const btn = box.querySelector<HTMLAnchorElement>('.show-more__btn');
+    const count = box.querySelector('.show-more__count');
+    if (!list || !btn || !count) return;
+    const cards = [...list.querySelectorAll<HTMLElement>('[data-story]')];
+    const ads = [...list.querySelectorAll<HTMLElement>('[data-ad-after]')];
+    const step = Number(btn.dataset.step);
+    let shown = Number(btn.dataset.shown);
+
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      const first = shown;
+      shown = Math.min(shown + step, cards.length);
+      cards.slice(first, shown).forEach((card) => (card.hidden = false));
+      ads.forEach((ad) => (ad.hidden = Number(ad.dataset.adAfter) >= shown));
+      count.textContent = `Showing ${shown} of ${cards.length}`;
+      // Keep the place if the reader opens a story and comes back.
+      const url = new URL(location.href);
+      url.searchParams.set('show', String(shown));
+      history.replaceState(history.state, '', url);
+      btn.href = `?show=${shown + step}`;
+      // Move keyboard focus to the first new story so the reader carries on from there.
+      cards[first]?.querySelector<HTMLElement>('h2 a')?.focus();
+      if (shown >= cards.length) btn.hidden = true;
+    });
+  });
+</script>

@@ -1,10 +1,9 @@
 ---
 // One page per topic (Booms & Busts, Presidents, AI & Tech...). Topics come from the stories.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import StoryCard from '../../components/StoryCard.astro';
+import StoryList from '../../components/StoryList.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { loadSiteData } from '../../site-data';
-import { withAds } from '../../core/stories';
 
 const { slug } = Astro.params;
 const { site, stories, topics } = await loadSiteData();
@@ -17,10 +16,6 @@ const list = stories.filter((s) => s.topic.slug === slug);
     <span class="label label--red">Topic</span>
     <h1>{topic.name}</h1>
   </header>
-  <div class="story-list">
-    {withAds(list).map((x) =>
-      x.kind === 'item' ? <StoryCard story={x.item} headingLevel={2} /> : <AdSlot site={site} size="leaderboard" label={`Ad slot · 728×90 between stories (#${x.n})`} />
-    )}
-  </div>
+  <StoryList site={site} stories={list} />
   <AdSlot site={site} size="billboard" />
 </BaseLayout>

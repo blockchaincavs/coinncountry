@@ -5,7 +5,10 @@ import {
   publishedStories,
   readNext,
   shortsRow,
+  pagedList,
+  shownCount,
   STORIES_PER_AD,
+  STORIES_PER_PAGE,
   topicsOf,
   withAds,
 } from '../../src/core/stories';
@@ -112,7 +115,10 @@ describe('adBreaks', () => {
 
 describe('withAds', () => {
   const shape = (n: number, every?: number) =>
-    withAds(Array.from({ length: n }, (_, i) => i + 1), every)
+    withAds(
+      Array.from({ length: n }, (_, i) => i + 1),
+      every,
+    )
       .map((x) => (x.kind === 'ad' ? `ad${x.n}` : String(x.item)))
       .join(',');
 
@@ -131,5 +137,58 @@ describe('withAds', () => {
   it('accepts another spacing and treats bad values as 1', () => {
     expect(shape(9, 4)).toBe('1,2,3,4,ad1,5,6,7,8,ad2,9');
     expect(shape(3, 0)).toBe('1,ad1,2,ad2,3');
+  });
+});
+
+describe('shownCount', () => {
+  it('shows 9 stories at first', () => {
+    expect(STORIES_PER_PAGE).toBe(9);
+    expect(STORIES_PER_PAGE % STORIES_PER_AD).toBe(0);
+    expect(shownCount(null, 30)).toBe(9);
+    expect(shownCount(undefined, 30)).toBe(9);
+  });
+  it('shows the whole list when it is short', () => {
+    expect(shownCount(null, 8)).toBe(8);
+    expect(shownCount('18', 8)).toBe(8);
+    expect(shownCount(null, 0)).toBe(0);
+  });
+  it('reads ?show= and rounds up to a whole page', () => {
+    expect(shownCount('18', 30)).toBe(18);
+    expect(shownCount('10', 30)).toBe(18);
+    expect(shownCount('27', 20)).toBe(20);
+  });
+  it('treats bad ?show= values as one page', () => {
+    for (const bad of ['', 'abc', '-5', '0', '3', 'Infinity', '1e999'])
+      expect(shownCount(bad, 30)).toBe(9);
+  });
+  it('accepts another page size and treats bad values as 1', () => {
+    expect(shownCount('5', 30, 4)).toBe(8);
+    expect(shownCount(null, 30, 0)).toBe(1);
+  });
+});
+
+describe('pagedList', () => {
+  const shape = (n: number, shown: number, every?: number) =>
+    pagedList(
+      Array.from({ length: n }, (_, i) => i + 1),
+      shown,
+      every,
+    )
+      .map((x) => (x.kind === 'ad' ? `ad${x.n}` : String(x.item)) + (x.hidden ? '-' : ''))
+      .join(',');
+
+  it('hides stories after the shown count, and the ads below them', () => {
+    expect(shape(11, 9)).toBe('1,2,3,ad1,4,5,6,ad2,7,8,9,ad3-,10-,11-');
+  });
+  it('shows ads evenly once more stories are revealed', () => {
+    expect(shape(11, 11)).toBe('1,2,3,ad1,4,5,6,ad2,7,8,9,ad3,10,11');
+  });
+  it('hides nothing when everything fits', () => {
+    expect(shape(8, 8)).toBe('1,2,3,ad1,4,5,6,ad2,7,8');
+    expect(shape(0, 0)).toBe('');
+  });
+  it('accepts another ad spacing and treats bad values as 1', () => {
+    expect(shape(5, 2, 2)).toBe('1,2,ad1-,3-,4-,ad2-,5-');
+    expect(shape(3, 2, 0)).toBe('1,ad1,2,ad2-,3-');
   });
 });
