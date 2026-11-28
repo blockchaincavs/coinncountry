@@ -21,5 +21,13 @@ export default defineConfig({
   site: process.env.SITE_URL || process.env.URL || 'http://localhost:4321',
   output: 'server',
   adapter: onNetlify ? netlify() : node({ mode: 'standalone' }),
-  vite: { define: { __ON_NETLIFY__: JSON.stringify(onNetlify) } },
+  vite: {
+    define: {
+      __ON_NETLIFY__: JSON.stringify(onNetlify),
+      // Netlify's deploy context ("production", "deploy-preview", ...). Ads only run in "production".
+      __DEPLOY_CONTEXT__: JSON.stringify(process.env.CONTEXT || 'dev'),
+      // Your AdSense publisher ID (pub-…), set in Netlify. Empty means ads are off. Redeploy after changing it.
+      __ADSENSE_PUBLISHER_ID__: JSON.stringify(process.env.ADSENSE_PUBLISHER_ID || ''),
+    },
+  },
 });

@@ -5,5 +5,6 @@
   "logo": "/media/logo.png",
   "youtube": { "url": "https://www.youtube.com/@CoinNCountry", "handle": "@CoinNCountry" },
   "x": { "url": "https://x.com/CoinNCountry", "handle": "@CoinNCountry" },
-  "showAdPlaceholders": true
+  "showAdPlaceholders": true,
+  "adUnits": {}
 }

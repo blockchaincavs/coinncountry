@@ -1,12 +1,16 @@
 /**
- * Security headers sent with every page (added by src/middleware.ts).
- * These are the basic ones. A stricter Content-Security-Policy that lists allowed scripts comes
- * with AdSense, since the ad code loads scripts from Google's servers.
+ * Security headers sent with every response (added by src/middleware.ts).
+ * HTML pages also get a stricter Content-Security-Policy that only lets this page's own scripts
+ * (and Google's ad code, once ads are on) run: see src/core/csp.ts.
  */
+
+/** The CSP rules every response gets. Pages add a script rule in front (src/core/csp.ts). */
+export const BASE_CSP =
+  "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'";
+
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   // Other sites can't show our pages inside a frame (stops click-jacking tricks).
-  'Content-Security-Policy':
-    "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'",
+  'Content-Security-Policy': BASE_CSP,
   'X-Frame-Options': 'SAMEORIGIN',
   // Browsers must trust our file types instead of guessing them.
   'X-Content-Type-Options': 'nosniff',

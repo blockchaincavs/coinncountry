@@ -10,7 +10,7 @@ describe('addSecurityHeaders', () => {
     expect(SECURITY_HEADERS['X-Frame-Options']).toBe('SAMEORIGIN');
     expect(SECURITY_HEADERS['Content-Security-Policy']).toContain("frame-ancestors 'self'");
   });
-  it('does not restrict scripts yet, so the YouTube player and future ads keep working', () => {
+  it('leaves the script rule to the page CSP (src/core/csp.ts)', () => {
     expect(SECURITY_HEADERS['Content-Security-Policy']).not.toMatch(/script-src|default-src/);
   });
   it('keeps a header a page already set', () => {

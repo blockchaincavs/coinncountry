@@ -8,6 +8,7 @@ import siteSettings from '../content/site.json';
 import { jsonFileSource } from './adapters/json-files';
 import type { ContentSource } from './adapters/content-source';
 import { netlifyBlobsSource, readMedia, STORE_NAME } from './adapters/netlify-blobs';
+import { adsConfig, adsTxt, parsePublisherId } from './core/ads';
 import { parseVersionedPath, responsiveImage } from './core/media';
 import { homeTimeline, publishedStories, topicsOf } from './core/stories';
 import type { SiteSettings } from './core/types';
@@ -15,6 +16,23 @@ import type { SiteSettings } from './core/types';
 declare const __ON_NETLIFY__: boolean;
 /** True in the Netlify build: read Blobs and resize images with the Netlify Image CDN. */
 export const ON_NETLIFY: boolean = typeof __ON_NETLIFY__ !== 'undefined' && __ON_NETLIFY__;
+
+declare const __DEPLOY_CONTEXT__: string;
+declare const __ADSENSE_PUBLISHER_ID__: string;
+const DEPLOY_CONTEXT = typeof __DEPLOY_CONTEXT__ !== 'undefined' ? __DEPLOY_CONTEXT__ : 'dev';
+const PUBLISHER_ID =
+  typeof __ADSENSE_PUBLISHER_ID__ !== 'undefined' ? __ADSENSE_PUBLISHER_ID__ : '';
+
+/** Ads on or off, and what each ad slot shows (rules in src/core/ads.ts). */
+export const ADS = adsConfig({
+  publisherId: PUBLISHER_ID,
+  units: (siteSettings as { adUnits?: unknown }).adUnits,
+  placeholders: siteSettings.showAdPlaceholders,
+  context: DEPLOY_CONTEXT,
+});
+
+/** The /ads.txt file, or null until the AdSense publisher ID is set. */
+export const ADS_TXT = adsTxt(parsePublisherId(PUBLISHER_ID));
 
 const blobStore = () => getStore(STORE_NAME);
 

@@ -16,7 +16,7 @@ Diagram: [`doc/diagrams/architecture.drawio`](doc/diagrams/architecture.drawio) 
 | `src/site-data.ts`  | Picks the content source (Blobs when built on Netlify) and applies the core rules. The only data entry point for pages.          |
 | `src/middleware.ts` | Adds the security headers and the "never cache pages" headers (`src/core/cache-headers.ts`).                                     |
 | `src/pages/m/`      | Serves story images from Blobs at versioned addresses `/m/<hash>/<folder>/<file>`.                                               |
-| `src/pages/`        | Astro routes: home, story, all stories, topic, about, 404, sitemap.xml, robots.txt.                                              |
+| `src/pages/`        | Astro routes: home, story, all stories, topic, about, contact, privacy, 404, sitemap.xml, robots.txt, ads.txt.                                            |
 | `src/components/`   | Reusable UI: story card, story list (9 at a time + "Show more"), timeline, follow, ads, video.                                   |
 | `src/layouts/`      | Page shell with SEO tags and header/footer.                                                                                      |
 | `content/`          | `site.json` (brand settings, bundled into the site) and `stories/_template.json`. Local story files are gitignored.              |
@@ -40,6 +40,10 @@ Diagram: [`doc/diagrams/architecture.drawio`](doc/diagrams/architecture.drawio) 
   (`/.netlify/images?url=...&w=...`, via `image()` in `site-data.ts`).
 - **Deterministic core.** No clock reads in `src/core/`; the masthead date gets `new Date()` from the layout.
 - **One ad component.** Every ad slot goes through `src/components/AdSlot.astro`.
-- **Security headers** come from one list in `src/core/security-headers.ts`. A script-limiting
-  Content-Security-Policy is added together with AdSense.
+- **Security headers** come from one list in `src/core/security-headers.ts`. HTML pages also get a
+  nonce-based Content-Security-Policy (`src/core/csp.ts`, Google's supported AdSense policy): the
+  middleware makes a fresh nonce per page and adds it to every `<script>`, so no script needs it by hand.
+- **Ads** (`src/core/ads.ts`): on only when `ADSENSE_PUBLISHER_ID` is set at build time and Netlify's
+  `CONTEXT` is `production`. Ad unit IDs live in `content/site.json` → `adUnits`; `/ads.txt` is served
+  from the same ID. Placeholders show only off the live site.
 - **Secrets** exist only in server environment variables and the local `.env`.

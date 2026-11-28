@@ -1,25 +1,43 @@
 ---
-// One place for every ad on the site.
-// Today it shows a dashed placeholder box (turn off with "showAdPlaceholders": false in content/site.json).
-// When AdSense is approved, its ad code goes in here once, and every slot on every page gets it.
+// One place for every ad on the site (rules in src/core/ads.ts).
+// - Ads on (live site, AdSense publisher ID set) and this size has an ad unit in content/site.json
+//   "adUnits": a real AdSense ad, in a box that keeps its space so the page doesn't jump.
+// - Otherwise, on your computer and previews: a dashed placeholder box ("showAdPlaceholders").
+// - Otherwise (live site without a unit for this size): nothing.
 // size: 'leaderboard' (728x90) | 'billboard' (970x90) | 'rectangle' (300x250) | 'skyscraper' (300x600) | 'in-article'
+import { slotContent, type AdSize } from '../core/ads';
 import type { SiteSettings } from '../core/types';
+import { ADS } from '../site-data';
 
-type Size = 'leaderboard' | 'billboard' | 'rectangle' | 'skyscraper' | 'in-article';
 interface Props {
   site: SiteSettings;
-  size: Size;
+  size: AdSize;
   label?: string;
 }
-const { site, size, label } = Astro.props;
-const names: Record<Size, string> = {
+const { size, label } = Astro.props;
+const names: Record<AdSize, string> = {
   leaderboard: 'Ad slot · 728×90 leaderboard',
   billboard: 'Ad slot · 970×90',
   rectangle: 'Ad slot · 300×250',
   skyscraper: 'Ad slot · 300×600 sidebar',
   'in-article': 'In-article ad slot',
 };
+const show = slotContent(ADS, size);
+const unit = ADS.units[size];
+const inArticle = size === 'in-article';
 ---
-{site.showAdPlaceholders && (
+{show === 'ad' ? (
+  <div class={`ad-slot ad-slot--${size} ad-slot--live`}>
+    <ins
+      class="adsbygoogle"
+      style={inArticle ? 'display:block; text-align:center' : 'display:block'}
+      data-ad-client={ADS.client}
+      data-ad-slot={unit}
+      data-ad-layout={inArticle ? 'in-article' : undefined}
+      data-ad-format={inArticle ? 'fluid' : 'auto'}
+      data-full-width-responsive={inArticle ? undefined : 'true'}
+    ></ins>
+  </div>
+) : show === 'placeholder' && (
   <div class={`ad-slot ad-slot--${size}`} aria-hidden="true">{label || names[size]}</div>
 )}

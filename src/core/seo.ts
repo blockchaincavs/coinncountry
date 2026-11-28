@@ -87,6 +87,8 @@ export function sitemapXml(stories: Story[], topics: Topic[], base: Base): strin
     { loc: '/', lastmod: newest },
     { loc: '/stories', lastmod: newest },
     { loc: '/about' },
+    { loc: '/contact' },
+    { loc: '/privacy' },
     ...topics.map((t) => ({ loc: `/topics/${t.slug}` })),
     ...stories.map((s) => ({ loc: `/stories/${s.slug}`, lastmod: s.updatedAt ?? s.publishedAt })),
   ];
