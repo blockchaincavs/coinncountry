@@ -81,7 +81,15 @@ export interface Story {
   factCheckedAt?: string;
   note?: string;
   cover: { src: string; alt: string; credit?: string };
-  links?: { youtubeVideoId?: string; videoMinutes?: number; xPostUrl?: string };
+  links?: {
+    /** Plays in the page header (a long video). */
+    youtubeVideoId?: string;
+    videoMinutes?: number;
+    /** Full link to this story's YouTube video or Short, for the "Watch the video" button. */
+    youtubeUrl?: string;
+    /** Full link to this story's post on X, for the "Discuss on X" button. */
+    xPostUrl?: string;
+  };
   shorts?: ShortVideo[];
   keyFacts?: string[];
   timeline?: TimelineEntry[];

@@ -6,7 +6,7 @@ import StoryBlock from '../../components/StoryBlock.astro';
 import FollowButtons from '../../components/FollowButtons.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { loadSiteData } from '../../site-data';
-import { readMinutes, shortDate, youtubeWatchUrl } from '../../core/format';
+import { readMinutes, shortDate, storyFollowLinks } from '../../core/format';
 import { adBreaks, readNext as pickReadNext } from '../../core/stories';
 import { storyJsonLd } from '../../core/seo';
 
@@ -16,8 +16,8 @@ const story = stories.find((s) => s.slug === slug);
 if (!story) return Astro.rewrite('/404');
 
 const minutes = readMinutes(story);
-const youtubeUrl = youtubeWatchUrl(story.links?.youtubeVideoId);
-const xUrl = story.links?.xPostUrl || undefined;
+// The story's own video and X post when set, otherwise the buttons link to the channels.
+const { youtubeUrl, xUrl } = storyFollowLinks(story.links);
 const readNext = pickReadNext(stories, story, 2);
 // Ads between chapters: after chapter 1 and after chapter 3 (if the story is that long).
 const adAfter = adBreaks(story.chapters.length);
