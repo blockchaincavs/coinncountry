@@ -15,7 +15,7 @@ Diagram: [`doc/diagrams/architecture.drawio`](doc/diagrams/architecture.drawio) 
 | `src/site-data.ts`  | Picks the content source and applies the core rules. The only data entry point for pages.       |
 | `src/middleware.ts` | Adds the security headers (`src/core/security-headers.ts`) to every page response.              |
 | `src/pages/`        | Astro routes: home, story, all stories, topic, about, 404, sitemap.xml, robots.txt.             |
-| `src/components/`   | Reusable UI: story card, timeline, Then vs now, follow buttons, ad slot, video player.          |
+| `src/components/`   | Reusable UI: story card, story list (9 at a time + "Show more"), timeline, follow, ads, video.  |
 | `src/layouts/`      | Page shell with SEO tags and header/footer.                                                     |
 | `content/`          | Story JSON files and `site.json` (brand settings). Moves to Appwrite DocumentsDB later.         |
 | `public/media/`     | Story images. Moves to Appwrite Storage later.                                                  |
