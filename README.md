@@ -84,19 +84,7 @@ Brand settings (name, tagline, YouTube and X links, ad placeholders on/off) are 
 
 ## How the code is organized
 
-| Folder                  | What's inside                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `content/`              | Brand settings, the story template, and your local working copy of stories (not in Git).       |
-| `public/media/`         | The logo, and your local working copy of story images (not in Git).                            |
-| `src/core/`             | The rules: story order, topics, timeline, SEO data, sitemap, story checks. Fully tested.       |
-| `src/adapters/`         | Where stories come from: Netlify Blobs on the live site, the local folders on your computer.   |
-| `src/site-data.ts`      | The one place pages get their data from. Picks Netlify Blobs or the local folders.             |
-| `scripts/`              | `check-stories` and the `stories:*` upload, verify, pull and remove commands.                  |
-| `src/components/`       | Reusable pieces: story card, timeline, Then vs now box, follow buttons, ad slot, video player. |
-| `src/pages/`            | Homepage, story page, all stories, topic pages, About, sitemap.xml and robots.txt.             |
-| `src/styles/global.css` | Colors, fonts and layout.                                                                      |
-
-The site is built with [Astro](https://astro.build) and renders each page on the server when it's requested (SSR). That means Google gets the full page, and new stories show up without rebuilding. Pages are never cached, so a reload always shows the latest stories. Images get a new web address whenever they change, so browsers can keep them, and Netlify's Image CDN sends phones a smaller copy.
+The site is built with [Astro](https://astro.build) and renders each page on the server when it's requested, so Google gets the full page and new stories show up without rebuilding. Pages are never cached, so a reload always shows the latest stories. For what each folder holds and the design rules, see [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## SEO built in
 
@@ -138,9 +126,6 @@ npm run lint           # ESLint, including the "keep src/core pure" rules
 npm run format         # Prettier
 ```
 
-- Tests run the stories commands against a local Netlify Blobs server (`tests/blobs-server.ts`), never the live site.
-- In a Claude Code cloud session, run the `stories:*` commands with `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` in front.
-
-- `AGENTS.md` (loaded through `CLAUDE.md`) holds the standing rules for Claude Code. `ARCHITECTURE.md` explains where files go.
-- `.claude/` has the shared Claude Code settings, a hook that runs the tests after every Claude turn, and the `draft-milestone` and `finish-milestone` skills.
-- `plans/` holds the roadmap and milestone plans; `doc/` holds the requirements and the architecture diagram.
+- [`AGENTS.md`](AGENTS.md) (loaded through `CLAUDE.md`) holds the standing rules for Claude Code, including the cloud-session settings for the `stories:*` commands.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) explains where files go. `plans/` holds the roadmap and milestone plans; `doc/` holds the requirements and the architecture diagram.
+- After every Claude turn, a hook in `.claude/` runs the tests, lint and typecheck. It stays quiet when they pass.
