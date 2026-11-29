@@ -9,22 +9,22 @@ Diagram: [`doc/diagrams/architecture.drawio`](doc/diagrams/architecture.drawio) 
 
 ## Layout
 
-| Path                | Purpose                                                                                                                          |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `src/core/`         | Pure logic: story ordering, topics, timeline, SEO data, sitemap, story validation. 100% tested.                                  |
-| `src/adapters/`     | `ContentSource` interface; `netlify-blobs.ts` (live), `json-files.ts` (local), `story-publisher.ts` (upload/pull/verify/remove). |
-| `src/site-data.ts`  | Picks the content source (Blobs when built on Netlify) and applies the core rules. The only data entry point for pages.          |
-| `src/middleware.ts` | Adds the security headers and the "never cache pages" headers (`src/core/cache-headers.ts`).                                     |
-| `src/pages/m/`      | Serves story images from Blobs at versioned addresses `/m/<hash>/<folder>/<file>`.                                               |
-| `src/pages/`        | Astro routes: home, story, all stories, topic, about (with contact), privacy, 404, sitemap.xml, robots.txt, ads.txt.                                            |
-| `src/components/`   | Reusable UI: story card, story list (9 at a time + "Show more"), timeline, follow, ads, video.                                   |
-| `src/layouts/`      | Page shell with SEO tags and header/footer.                                                                                      |
-| `content/`          | `site.json` (brand settings, bundled into the site) and `stories/_template.json`. Local story files are gitignored.              |
-| `public/media/`     | `logo.png`. Local story images are gitignored.                                                                                   |
-| `scripts/`          | `check-stories.ts` and `stories.ts` (`npm run -s stories:upload                                                                  | verify | pull | remove`). |
-| `tests/`            | Jest tests, mirroring `src/`.                                                                                                    |
-| `doc/`, `plans/`    | Requirements, diagram, roadmap and milestone plans.                                                                              |
-| `.claude/`          | Shared Claude Code settings, the Stop hook that runs tests, project skills.                                                      |
+| Path                | Purpose                                                                                                                                            |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/core/`         | Pure logic: story ordering, topics, timeline, SEO data, sitemap, story validation. 100% tested.                                                    |
+| `src/adapters/`     | `ContentSource` interface; `netlify-blobs.ts` (live), `json-files.ts` (local), `story-publisher.ts` (upload/pull/verify/remove), `upload-lock.ts`. |
+| `src/site-data.ts`  | Picks the content source (Blobs when built on Netlify) and applies the core rules. The only data entry point for pages.                            |
+| `src/middleware.ts` | Adds the security headers and the "never cache pages" headers (`src/core/cache-headers.ts`).                                                       |
+| `src/pages/m/`      | Serves story images from Blobs at versioned addresses `/m/<hash>/<folder>/<file>`.                                                                 |
+| `src/pages/`        | Astro routes: home, story, all stories, topic, about (with contact), privacy, 404, sitemap.xml, robots.txt, ads.txt.                               |
+| `src/components/`   | Reusable UI: story card, story list (9 at a time + "Show more"), timeline, follow, ads, video.                                                     |
+| `src/layouts/`      | Page shell with SEO tags and header/footer.                                                                                                        |
+| `content/`          | `site.json` (brand settings, bundled into the site) and `stories/_template.json`. Local story files are gitignored.                                |
+| `public/media/`     | `logo.png`. Local story images are gitignored.                                                                                                     |
+| `scripts/`          | `check-stories.ts` and `stories.ts` (`npm run -s stories:upload                                                                                    | verify | pull | remove`). |
+| `tests/`            | Jest tests, mirroring `src/`.                                                                                                                      |
+| `doc/`, `plans/`    | Requirements, diagram, roadmap and milestone plans.                                                                                                |
+| `.claude/`          | Shared Claude Code settings, the Stop hook that runs tests, project skills.                                                                        |
 
 ## Key design rules
 
@@ -34,6 +34,8 @@ Diagram: [`doc/diagrams/architecture.drawio`](doc/diagrams/architecture.drawio) 
   image's version, so a page does one strongly consistent read), `stories/<slug>.json` (each story as
   written) and `media/<folder>/<file>` (images, with `{ hash, contentType }` metadata). Only
   `scripts/stories.ts` writes; the index is rebuilt last, after the story and its images are stored.
+  The rebuild (list every story, save the index) holds `upload.lock` (`upload-lock.ts`), so uploads
+  running at the same time can't drop each other's story; then the saved index is checked.
 - **Caching.** Pages are never cached (`Cache-Control: no-cache`, `Netlify-CDN-Cache-Control: no-store`),
   so a reload always shows the latest upload and there is nothing to purge. Images are cached for a
   year at addresses that include a hash of their bytes, and resized by the Netlify Image CDN

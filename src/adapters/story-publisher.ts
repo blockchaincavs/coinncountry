@@ -12,12 +12,15 @@ import type { Story } from '../core/types';
 import { storyProblems } from '../core/validate';
 import { readStoryFiles } from './json-files';
 import { INDEX_KEY, mediaBlobKey, readIndex, storyKey, type MediaMetadata } from './netlify-blobs';
+import { withUploadLock, type LockOptions } from './upload-lock';
 
 export interface PublishOptions {
   /** Where messages go (console.log in the script). */
   log: (line: string) => void;
   /** ISO time for the index's updatedAt. */
   now: string;
+  /** Lock timing (tests shorten it). */
+  lock?: Omit<LockOptions, 'log'>;
 }
 
 /** Fingerprint of an image's bytes: the first 16 hex characters of its SHA-256. */
@@ -61,6 +64,32 @@ export async function rebuildIndex(store: Store, now: string): Promise<StoryInde
 }
 
 /**
+ * Rebuilds the index while holding the upload lock (src/adapters/upload-lock.ts), so two uploads at
+ * the same time can't drop each other's story. Then checks the saved index: `present` must be in it,
+ * `absent` must not.
+ */
+async function updateIndex(
+  store: Store,
+  { log, now, lock }: PublishOptions,
+  present: string[],
+  absent: string[] = [],
+): Promise<StoryIndex> {
+  const index = await withUploadLock(store, () => rebuildIndex(store, now), { ...lock, log });
+  const saved = new Set((await readIndex(store))?.stories.map((s) => s.slug));
+  const wrong = [
+    ...present.filter((slug) => !saved.has(slug)).map((slug) => `${slug} is missing`),
+    ...absent.filter((slug) => saved.has(slug)).map((slug) => `${slug} is still listed`),
+  ];
+  if (wrong.length) {
+    throw new Error(
+      `The story list didn't save correctly (${wrong.join(', ')}). Run the same command again.`,
+    );
+  }
+  log(`Index updated: ${index.stories.length} stories live in Netlify Blobs.`);
+  return index;
+}
+
+/**
  * Checks, then uploads the given stories (or every local story) with their images, then rebuilds
  * the index. Nothing is uploaded if any chosen story has a problem. Unchanged images are skipped.
  */
@@ -68,8 +97,9 @@ export async function uploadStories(
   store: Store,
   root: string,
   slugs: string[] | 'all',
-  { log, now }: PublishOptions,
+  opts: PublishOptions,
 ): Promise<{ stories: number; uploaded: number; unchanged: number }> {
+  const { log } = opts;
   const files = await readStoryFiles(root);
   const chosen =
     slugs === 'all' ? files : slugs.map((slug) => files.find((f) => f.fileName === `${slug}.json`));
@@ -110,17 +140,17 @@ export async function uploadStories(
     await store.setJSON(storyKey(story.slug), story);
     log(`  ↑ story ${story.slug}${story.status === 'draft' ? ' (draft: stays hidden)' : ''}`);
   }
-  const index = await rebuildIndex(store, now);
-  log(`Index updated: ${index.stories.length} stories live in Netlify Blobs.`);
+  await updateIndex(
+    store,
+    opts,
+    picked.map((f) => (f.data as Story).slug),
+  );
   return { stories: picked.length, uploaded, unchanged };
 }
 
 /** Removes one story and its image folder, then rebuilds the index. */
-export async function removeStory(
-  store: Store,
-  slug: string,
-  { log, now }: PublishOptions,
-): Promise<void> {
+export async function removeStory(store: Store, slug: string, opts: PublishOptions): Promise<void> {
+  const { log } = opts;
   const stories = await storedStories(store);
   if (!stories.some((s) => s.slug === slug))
     throw new Error(`No story "${slug}" in Netlify Blobs.`);
@@ -137,8 +167,7 @@ export async function removeStory(
   const { blobs } = await store.list({ prefix: mediaBlobKey(`${slug}/`) });
   await Promise.all(blobs.map((b) => store.delete(b.key)));
   log(`  ✗ removed ${slug} and ${blobs.length} image(s)`);
-  const index = await rebuildIndex(store, now);
-  log(`Index updated: ${index.stories.length} stories live in Netlify Blobs.`);
+  await updateIndex(store, opts, [], [slug]);
 }
 
 /** Copies every stored story and image into the local folders (overwriting same-named files). */

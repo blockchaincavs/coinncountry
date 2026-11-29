@@ -4,6 +4,7 @@
 //   index.json                 every story plus each image's version (src/core/story-index.ts)
 //   stories/<slug>.json        each story, exactly as written (the upload script's source of truth)
 //   media/<folder>/<file>      each image, with { hash, contentType } metadata
+//   upload.lock                only while an upload rebuilds index.json (src/adapters/upload-lock.ts)
 // A page does one read (index.json). The upload script (scripts/stories.ts) writes all three.
 import type { Store } from '@netlify/blobs';
 import { withMediaVersions } from '../core/media';

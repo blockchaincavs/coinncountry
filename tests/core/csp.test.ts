@@ -1,4 +1,4 @@
-import { addNonce, nonceFromBytes, pageCsp } from '../../src/core/csp';
+import { addNonce, hasNonce, nonceFromBytes, pageCsp } from '../../src/core/csp';
 import { BASE_CSP } from '../../src/core/security-headers';
 
 const N = 'AAECAwQFBgcICQoLDA0ODxAR';
@@ -51,5 +51,13 @@ describe('addNonce', () => {
   });
   it('rejects a bad nonce', () => {
     expect(() => addNonce('<script></script>', '"><img>')).toThrow('Bad nonce');
+  });
+});
+
+describe('hasNonce', () => {
+  it('is true only for a CSP that already carries a nonce', () => {
+    expect(hasNonce(pageCsp(N, false))).toBe(true);
+    expect(hasNonce(BASE_CSP)).toBe(false);
+    expect(hasNonce(null)).toBe(false);
   });
 });

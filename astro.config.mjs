@@ -20,6 +20,8 @@ export default defineConfig({
   // Netlify sets URL to the site's main address while it builds.
   site: process.env.SITE_URL || process.env.URL || 'http://localhost:4321',
   output: 'server',
+  // One address per page: /stories/ redirects to /stories, so Google doesn't see duplicates.
+  trailingSlash: 'never',
   adapter: onNetlify ? netlify() : node({ mode: 'standalone' }),
   vite: {
     define: {
