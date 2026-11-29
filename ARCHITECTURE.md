@@ -24,7 +24,7 @@ Diagram: [`doc/diagrams/architecture.drawio`](doc/diagrams/architecture.drawio) 
 | `scripts/`          | `check-stories.ts` and `stories.ts` (`npm run -s stories:upload                                                                                    | verify | pull | remove`). |
 | `tests/`            | Jest tests, mirroring `src/`.                                                                                                                      |
 | `doc/`, `plans/`    | Requirements, diagram, roadmap and milestone plans.                                                                                                |
-| `.claude/`          | Shared Claude Code settings, the Stop hook that runs tests, project skills.                                                                        |
+| `.claude/`          | Shared Claude Code settings, the Stop hook that runs the checks, project skills.                                                                   |
 
 ## Key design rules
 

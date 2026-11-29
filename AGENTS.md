@@ -55,7 +55,8 @@
 5. Update `doc/diagrams/architecture.drawio` for any new module, service or data flow.
 6. Add any new lesson to "Mistakes to Avoid". Commit on `dev`, push, open or update the `dev` → `main` PR.
 
-- A Stop hook (`.claude/hooks/run-tests.sh`) runs the tests after each turn; full log in `logs/tests.log`.
+- A Stop hook (`.claude/hooks/run-tests.sh`) runs tests, lint, typecheck and check-stories after each turn;
+  full logs in `logs/<check>.log`.
 
 ## Token-Saving & Output Rules
 
