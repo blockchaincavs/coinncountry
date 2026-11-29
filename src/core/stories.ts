@@ -13,9 +13,13 @@ export function publishedStories(all: Story[]): Story[] {
     );
 }
 
-/** Lead story for the homepage: the one marked "featured", or else the first (newest). */
+/**
+ * Lead story for the homepage, from a newest-first list: a "featured" story from the newest day,
+ * or else the first (newest). An older featured story never pins the lead, so it moves on each day.
+ */
 export function pickLead(stories: Story[]): Story | undefined {
-  return stories.find((s) => s.featured) ?? stories[0];
+  const newest = stories[0]?.publishedAt;
+  return stories.find((s) => s.featured && s.publishedAt === newest) ?? stories[0];
 }
 
 /** Topics that have at least one story, in the order they first appear. */

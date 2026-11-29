@@ -86,3 +86,5 @@
   `tests/blobs-server-process.mjs` runs writes one at a time so lock tests behave like the real service.
 - Two uploads at once used to drop a story from `index.json`. The index rebuild now holds `upload.lock`;
   don't rebuild the index outside `updateIndex` in `story-publisher.ts`.
+- A `featured: true` story used to stay the homepage lead forever. `pickLead` now honors it only for the newest day;
+  featuring is for picking among same-day stories, not for pinning.
