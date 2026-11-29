@@ -128,4 +128,4 @@ npm run format         # Prettier
 
 - [`AGENTS.md`](AGENTS.md) (loaded through `CLAUDE.md`) holds the standing rules for Claude Code, including the cloud-session settings for the `stories:*` commands.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) explains where files go. `plans/` holds the roadmap and milestone plans; `doc/` holds the requirements and the architecture diagram.
-- After every Claude turn, a hook in `.claude/` runs the tests, lint, typecheck and `check-stories`. It stays quiet when they pass.
+- After every Claude turn, a hook in `.claude/` runs the tests, lint and typecheck. It stays quiet when they pass.
