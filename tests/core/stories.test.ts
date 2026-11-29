@@ -41,9 +41,14 @@ describe('publishedStories', () => {
 });
 
 describe('pickLead', () => {
-  it('prefers a featured story', () => {
+  it('prefers a featured story from the newest day', () => {
     const f = story({ slug: 'f', featured: true });
     expect(pickLead([story(), f])).toBe(f);
+  });
+  it('ignores a featured story once a newer day has stories', () => {
+    const newer = story({ slug: 'newer', publishedAt: '2026-11-28' });
+    const oldFeatured = story({ slug: 'old', publishedAt: '2026-11-27', featured: true });
+    expect(pickLead([newer, oldFeatured])).toBe(newer);
   });
   it('falls back to the first story, or undefined when empty', () => {
     const first = story({ slug: 'first' });
