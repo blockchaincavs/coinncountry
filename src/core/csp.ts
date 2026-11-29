@@ -28,3 +28,12 @@ export function addNonce(html: string, nonce: string): string {
   if (!NONCE.test(nonce)) throw new Error('Bad nonce.');
   return html.replace(/<script(?=[\s>])(?![^>]*\snonce=)/gi, `<script nonce="${nonce}"`);
 }
+
+/**
+ * True when a page's CSP already has a nonce. That happens when a page hands over to another one
+ * (like a missing story showing the 404 page): the inner page already got its nonce, and giving it a
+ * second one would block its scripts.
+ */
+export function hasNonce(csp: string | null): boolean {
+  return csp !== null && /'nonce-[A-Za-z0-9+/]+={0,2}'/.test(csp);
+}

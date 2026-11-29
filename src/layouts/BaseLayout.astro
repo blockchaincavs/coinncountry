@@ -7,6 +7,16 @@
 //   jsonLd               structured data object(s) for Google
 //   masthead             true on the homepage for the big newspaper header
 //   site, topics         brand settings and topic list (from the data layer)
+// Fonts are served from the site itself (not Google Fonts): faster first load, and readers'
+// addresses aren't sent to Google. Only the weights the CSS uses.
+import '@fontsource/oswald/500.css';
+import '@fontsource/oswald/700.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/900.css';
+import '@fontsource/playfair-display/700-italic.css';
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/400-italic.css';
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 import SocialIcons from '../components/SocialIcons.astro';
@@ -67,9 +77,6 @@ const shareImage = absoluteUrl(image || site.logo, base);
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content={site.x.handle} />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" />
 
   {jsonLd && <JsonLd data={jsonLd} />}
 
@@ -86,11 +93,11 @@ const shareImage = absoluteUrl(image || site.logo, base);
   <div class="wrap">
     {masthead ? (
       <>
-        <div class="topbar label">
+        <aside class="topbar label" aria-label="Today and social links">
           <span>{longDate(new Date())}</span>
           <span>Bold history</span>
           <SocialIcons site={site} />
-        </div>
+        </aside>
         <header class="masthead">
           <h1 class="masthead__name">{site.name}</h1>
           <p class="masthead__tagline">{site.tagline}</p>

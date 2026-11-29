@@ -52,7 +52,7 @@ In a Claude cloud session, the token goes in the cloud environment's settings in
 3. Put the images in `public/media/<slug>/` (for example `public/media/panic-of-1907/cover.jpg`). A 1600×900 cover works best. JPG, PNG, WebP, AVIF and GIF work.
 4. Preview it: `npm run dev`, then open http://localhost:4321.
 5. Check your work: `npm run check-stories`. It points out a missing comma, a missing image, a title that's too long for Google, and similar problems.
-6. Upload it: `npm run -s stories:upload -- panic-of-1907`. The script checks the story again, uploads it with any new or changed images, and updates the story list. Refresh the live site and it's there.
+6. Upload it: `npm run -s stories:upload -- panic-of-1907`. The script checks the story again, uploads it with any new or changed images, and updates the story list (if another upload is running, it waits for that one first). Refresh the live site and it's there.
 
 Other commands:
 

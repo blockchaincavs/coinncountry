@@ -11,6 +11,7 @@ import {
   uploadStories,
   verifyStories,
 } from '../../src/adapters/story-publisher';
+import { LOCK_KEY } from '../../src/adapters/upload-lock';
 import type { Story } from '../../src/core/types';
 import { story } from '../fixtures';
 import { startTestBlobs, type TestBlobs } from '../blobs-server';
@@ -52,6 +53,7 @@ beforeEach(async () => {
   lines.length = 0;
 });
 afterEach(async () => {
+  jest.restoreAllMocks();
   await blobs.stop();
   await rm(root, { recursive: true, force: true });
 });
@@ -120,6 +122,35 @@ describe('uploadStories', () => {
   });
 });
 
+describe('uploads at the same time', () => {
+  it('keeps every story in the index when several uploads run at once', async () => {
+    const slugs = ['p1', 'p2', 'p3', 'p4', 'p5'];
+    for (const slug of slugs) {
+      await addLocal(story({ slug, cover: { src: `/media/${slug}/c.jpg`, alt: slug } }), {
+        [`/media/${slug}/c.jpg`]: slug,
+      });
+    }
+    const fast = { ...opts, lock: { pollMs: 5 } };
+    await Promise.all(slugs.map((slug) => uploadStories(blobs.store, root, [slug], fast)));
+    expect((await readIndex(blobs.store))?.stories.map((s) => s.slug)).toEqual(slugs);
+    expect(await blobs.store.get(LOCK_KEY)).toBeNull();
+  });
+
+  it('stops with a clear message if the saved index lost the story', async () => {
+    await addLocal(storyA, { '/media/a/cover.jpg': 'c', '/media/a/s1.jpg': 's' });
+    const realGet = blobs.store.get.bind(blobs.store);
+    jest
+      .spyOn(blobs.store, 'get')
+      .mockImplementation(((key: string, o?: object) =>
+        key === INDEX_KEY
+          ? Promise.resolve({ schema: 1, updatedAt: opts.now, stories: [], media: {} })
+          : realGet(key, o)) as typeof blobs.store.get);
+    await expect(uploadStories(blobs.store, root, ['a'], opts)).rejects.toThrow(
+      "The story list didn't save correctly (a is missing). Run the same command again.",
+    );
+  });
+});
+
 describe('rebuildIndex', () => {
   it('refuses to point the live site at an image that was never uploaded', async () => {
     await blobs.store.setJSON(storyKey('a'), story({ slug: 'a' }));
@@ -140,6 +171,16 @@ describe('removeStory', () => {
     expect((await blobs.store.list({ prefix: 'media/a/' })).blobs).toEqual([]);
     expect((await readIndex(blobs.store))?.stories.map((s) => s.slug)).toEqual(['b']);
     expect(lines).toContain('  ✗ removed a and 2 image(s)');
+  });
+
+  it('stops with a clear message if the saved index still lists the story', async () => {
+    const realGet = blobs.store.get.bind(blobs.store);
+    const stale = await readIndex(blobs.store);
+    jest
+      .spyOn(blobs.store, 'get')
+      .mockImplementation(((key: string, o?: object) =>
+        key === INDEX_KEY ? Promise.resolve(stale) : realGet(key, o)) as typeof blobs.store.get);
+    await expect(removeStory(blobs.store, 'a', opts)).rejects.toThrow(/a is still listed/);
   });
 
   it('refuses an unknown story', async () => {

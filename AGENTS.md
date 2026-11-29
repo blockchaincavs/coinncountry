@@ -79,3 +79,9 @@
 - Pages have a nonce-based CSP: the middleware adds the nonce to every `<script>` tag. Never add inline
   `onclick=` style handlers or `javascript:` links (the CSP blocks them); use a `<script>` instead.
 - `ADSENSE_PUBLISHER_ID` and Netlify's `CONTEXT` are read at build time, so changing them needs a redeploy.
+- `Astro.rewrite()` runs the middleware twice. Keep the nonce the inner page already got (`hasNonce`),
+  or its scripts carry one nonce and the CSP header another, and the browser blocks them.
+- The local Blobs test server checks `onlyIfNew`/`onlyIfMatch` and then writes, not in one step;
+  `tests/blobs-server-process.mjs` runs writes one at a time so lock tests behave like the real service.
+- Two uploads at once used to drop a story from `index.json`. The index rebuild now holds `upload.lock`;
+  don't rebuild the index outside `updateIndex` in `story-publisher.ts`.

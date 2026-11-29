@@ -16,7 +16,7 @@
         <mxCell id="adapters" value="src/adapters/&lt;br&gt;netlify-blobs.ts (live)&lt;br&gt;json-files.ts (local)&lt;br&gt;story-publisher.ts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
           <mxGeometry x="310" y="270" width="220" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="blobs" value="Netlify Blobs: site-content&lt;br&gt;index.json, stories/, media/" style="shape=cloud;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <mxCell id="blobs" value="Netlify Blobs: site-content&lt;br&gt;index.json, stories/, media/, upload.lock" style="shape=cloud;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="620" y="200" width="220" height="100" as="geometry" />
         </mxCell>
         <mxCell id="local" value="Local working copy (not in Git)&lt;br&gt;content/stories/, public/media/" style="shape=cylinder3;whiteSpace=wrap;html=1;" vertex="1" parent="1">
